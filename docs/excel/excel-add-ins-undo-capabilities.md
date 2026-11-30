@@ -1,7 +1,7 @@
 ---
 title: Undo capabilities with the Excel JavaScript API
 description: Learn how to preserve the undo stack in your Excel add-ins.
-ms.date: 09/09/2025
+ms.date: 11/30/2026
 ms.topic: how-to
 ms.localizationpriority: medium
 ---
@@ -80,6 +80,8 @@ Most Excel JavaScript APIs do support undo actions. However, see the following t
 | `Query.delete` | No | Yes | API supports undo in Excel on Windows and Mac but doesn't support redo. |
 | `Query.refresh` | No | Yes | API supports undo Excel on Windows and Mac but doesn't support redo. |
 | `QueryCollection.refreshAll` | No | Yes | API supports undo Excel on Windows and Mac but doesn't support redo. |
+| `Setting.value` | No | No | *None* |
+| `SettingCollection.add` | No | No | *None* |
 | `Slicer.name` | No | Yes | *None* |
 | `Slicer.nameInFormula` | No | Yes | *None* |
 | `SlicerStyle.delete` | No | Yes | API does **not** support co-authoring undo in Excel on Windows and Mac. |
