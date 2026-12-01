@@ -1,7 +1,7 @@
 ---
 title: Autogenerate JSON metadata for custom functions
 description: Use JSDoc tags to dynamically create your custom functions JSON metadata.
-ms.date: 01/05/2026
+ms.date: 12/01/2026
 ms.topic: how-to
 ms.localizationpriority: medium
 ---
@@ -400,14 +400,11 @@ Streaming functions can't be marked as [@supportSync](#supportsync) or [@volatil
 
 <a id="supportsync"></a>
 
-### @supportSync (preview)
+### @supportSync
 
-Indicates that a custom function supports synchronous processes in Excel, like evaluate and conditional format actions.
+Indicates that a custom function supports Excel processes that require its result before they can continue, such as formula evaluation and conditional formatting.
 
 If the function uses `Excel.RequestContext`, call the `setInvocation` method of `Excel.RequestContext` and pass in the `CustomFunctions.Invocation` object. For more information, see [Synchronous custom functions](custom-functions-synchronous.md).
-
-> [!NOTE]
-> Synchronous custom functions are available in public preview and subject to change based on feedback. Do not use synchronous custom functions in a production add-in.
 
 Synchronous custom functions can't be marked as [@streaming](#streaming) or [@volatile](#volatile). If `@streaming` or `@volatile` tags are used, the `@supportSync` tag is ignored.
 

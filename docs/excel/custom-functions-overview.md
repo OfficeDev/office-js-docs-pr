@@ -1,7 +1,7 @@
 ---
 description: Create an Excel custom function for your Office Add-in.
 title: Create custom functions in Excel
-ms.date: 09/30/2026
+ms.date: 12/01/2026
 ms.topic: overview
 ms.custom: scenarios:getting-started
 ms.localizationpriority: high
@@ -119,6 +119,7 @@ Another easy way to try out custom functions is to use [Script Lab](https://apps
 - [Learn about the Microsoft 365 Developer Program](https://aka.ms/m365devprogram)
 - [Custom functions requirement sets](/javascript/api/requirement-sets/excel/custom-functions-requirement-sets)
 - [Custom functions naming guidelines](custom-functions-naming.md)
+- [Synchronous custom functions](custom-functions-synchronous.md)
 - [Make your custom functions compatible with XLL user-defined functions](make-custom-functions-compatible-with-xll-udf.md)
 - [Configure your Office Add-in to use a shared runtime](../develop/configure-your-add-in-to-use-a-shared-runtime.md)
 - [Runtimes in Office Add-ins](../testing/runtimes.md)
