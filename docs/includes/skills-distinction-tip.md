@@ -1,0 +1,2 @@
+> [!TIP]
+> End users can also create custom skills for themselves that are hosted on their OneDrive account. For more information, see [Use skills with Copilot in Excel to complete repeatable tasks](https://support.microsoft.com/excel/copilot/copilot-in-excel-skills). This article is about skills created by professional developers which, when released to general availability, can be distributed to multiple users in Microsoft Marketplace or the Microsoft 365 Admin Center.
