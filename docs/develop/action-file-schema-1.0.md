@@ -24,9 +24,9 @@ The action file object contains the following properties.
 
 | Property | Type | Description |
 | -------- | ---- | ----------- |
-| `$schema` | String | Optional. The URI/URL of this schema. In a production app, this should always be set to `https://developer.microsoft.com/json-schemas/office-js/action-schema/n.n/action.schema.json`, where `n.n` is the version of the schema; for example, `1.0`. |
+| `$schema` | String | Required. The URI/URL of this schema. In a production app, this should always be set to `https://developer.microsoft.com/json-schemas/office-js/action-schema/n.n/action.schema.json`, where `n.n` is the version of the schema; for example, `1.0`. |
 | `id` | String | Required. The ID of the action, which must match (case sensitive) an action ID in the manifest. Max chars: 64. |
-| `version` | String | Optional. This value should match the version folder name in the `$schema` property; for exmaple, "1.0"|
+| `version` | String | Required. This value should match the version folder name in the `$schema` property; for exmaple, "1.0"|
 | `description` | String | Required. Describes what the action does and when to use it. Max chars: 1024. |
 | `parameters` | [Parameters object](#parameters-object) | Optional. The parameters that can be passed to the action. |
 | `returns` | [Returns object](#returns-object) | Optional. The value returned by the action. |
