@@ -91,7 +91,7 @@ To learn more about Script Lab, see [Explore Office JavaScript API using Script 
 
 ## Verify sensitivity labeling is available
 
-Sensitivity labels and policies are configured by an organization's administrator through the [Microsoft Purview compliance portal](/microsoft-365/compliance/microsoft-365-compliance-center). For guidance on how to configure sensitivity labels in your tenant, see [Create and configure sensitivity labels and their policies](/microsoft-365/compliance/create-sensitivity-labels).
+Sensitivity labels and policies are configured by an organization's administrator through the [Microsoft Purview portal](/purview/purview-portal). For guidance on how to configure sensitivity labels in your tenant, see [Create and publish sensitivity labels](/purview/create-sensitivity-labels).
 
 # [Excel, PowerPoint, and Word](#tab/excel-powerpoint-word)
 
