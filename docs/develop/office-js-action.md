@@ -1,7 +1,7 @@
 ---
 title: Add an Office JavaScript Library action to Copilot (preview)
 description: Learn how to enable Copilot to invoke an Office JavaScript Library action.
-ms.date: 10/19/2026
+ms.date: 12/05/2026
 ms.topic: how-to
 ms.service: microsoft-365
 ms.localizationpriority: medium
@@ -163,6 +163,7 @@ The runtime object should look similar to the following. There may be other prop
    {
        "$schema": "https://developer.microsoft.com/json-schemas/office-js/action-schema/1.0/action.schema.json",
        "id": "applyContosoFinancialStyle",
+       "version": "1.0",
        "description": "Applies the Contoso financial reporting style to an Excel range, including Contoso's required header colors, fonts, alignment, borders, and number formatting.",
        "parameters": {
            "type": "object",

@@ -1,7 +1,7 @@
 ---
 title: Combine Copilot with Office JavaScript Library actions (preview)
 description: Get an overview of why and how to enable Copilot to invoke Office.js actions.
-ms.date: 10/19/2026
+ms.date: 12/05/2026
 ms.topic: overview
 ms.localizationpriority: medium
 ---
@@ -110,6 +110,7 @@ An action file describes a single Office.js action: its ID, a description of wha
 {
     "$schema": "https://developer.microsoft.com/json-schemas/office-js/action-schema/1.0/action.schema.json",
     "id": "ApplyContosoFinancialStyle",
+    "version": "1.0",
     "description": "Applies the Contoso financial reporting style to an Excel range, including Contoso's required header colors, fonts, alignment, borders, and number formatting.",
     "parameters": {
         "type": "object",

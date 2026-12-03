@@ -2,7 +2,7 @@
 title: Action file schema 1.0 for Office (preview)
 description: Learn about the 1.0 schema for an action file referenced by the manifest's actionFile property.
 ms.localizationpriority: medium
-ms.date: 10/19/2026
+ms.date: 12/05/2026
 ms.topic: reference
 ---
 
@@ -24,8 +24,9 @@ The action file object contains the following properties.
 
 | Property | Type | Description |
 | -------- | ---- | ----------- |
-| `$schema` | String | Optional. The URI/URL of this schema. In a production app, this should always be set to `https://developer.microsoft.com/json-schemas/office-js/action-schema/1.0/action.schema.json`. |
+| `$schema` | String | Optional. The URI/URL of this schema. In a production app, this should always be set to `https://developer.microsoft.com/json-schemas/office-js/action-schema/n.n/action.schema.json`, where `n.n` is the version of the schema; for example, `1.0`. |
 | `id` | String | Required. The ID of the action, which must match (case sensitive) an action ID in the manifest. Max chars: 64. |
+| `version` | String | Optional. This value should match the version folder name in the `$schema` property; for exmaple, "1.0"|
 | `description` | String | Required. Describes what the action does and when to use it. Max chars: 1024. |
 | `parameters` | [Parameters object](#parameters-object) | Optional. The parameters that can be passed to the action. |
 | `returns` | [Returns object](#returns-object) | Optional. The value returned by the action. |
@@ -38,6 +39,7 @@ Unrecognized properties in the action file object aren't allowed.
 {
   "$schema": "https://developer.microsoft.com/json-schemas/office-js/action-schema/1.0/action.schema.json",
   "id": "addTodo",
+  "version": "1.0",
   "description": "Adds a new to-do item to the current list.",
   "parameters": {
     "type": "object",
@@ -141,6 +143,7 @@ The following example shows an action file that uses all of the properties descr
 {
   "$schema": "https://developer.microsoft.com/json-schemas/office-js/action-schema/1.0/action.schema.json",
   "id": "addTodo",
+  "version": "1.0",
   "description": "Adds a new to-do item to the current list.",
   "parameters": {
     "type": "object",
