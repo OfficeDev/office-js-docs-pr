@@ -1,7 +1,7 @@
 ---
 title: Office Add-in code samples
 description: A list of Office Add-in code samples to help you learn and build your own add-ins.
-ms.date: 11/30/2026
+ms.date: 12/01/2026
 ms.localizationpriority: high
 ---
 
@@ -60,7 +60,7 @@ If your development background is in building VSTO Add-ins, the following sample
 | [Custom function batching pattern](https://github.com/OfficeDev/Office-Add-in-samples/tree/main/Excel-custom-functions/Batching) | Batch multiple calls into a single call to reduce the number of network calls to a remote service. |
 | [Excel content add-in](https://github.com/OfficeDev/Office-Add-in-samples/blob/main/Samples/excel-content-add-in) | Embed a content add-in in the Excel grid. |
 | [Data visualization in a content add-in](https://github.com/OfficeDev/Office-Add-in-samples/blob/main/Samples/excel-content-data-visualization) | Create an Excel content add-in that includes data visualization. |
-| [Synchronous custom function sample](https://github.com/OfficeDev/Office-Add-in-samples/blob/main/Samples/excel-custom-functions-sync) (preview) | Use `@supportSync` to create a synchronous custom function that reads a cell value in tandem with Excel's calculation process. This feature is in public preview. |
+| [Synchronous custom function sample](https://github.com/OfficeDev/Office-Add-in-samples/blob/main/Samples/excel-custom-functions-sync) | Use `@supportSync` to create a [synchronous custom function](../excel/custom-functions-synchronous.md) that reads a cell value during Excel processes that require the function's result before they can continue. |
 | [Skill for Copilot in Excel](https://github.com/OfficeDev/Office-Add-in-samples/blob/main/Samples/excel-copilot-skill) (preview) | Create a custom skill for Copilot in Excel that uses the Excel-specific APIs in the Office JavaScript library. This feature is in public preview. |
 | [Skill for custom functions](https://github.com/OfficeDev/Office-Add-in-samples/blob/main/Excel-custom-functions%5CCopilotExtensions%5Ccustom-functions-skill) (preview) | Create a custom skill for Copilot in Excel that inserts custom functions into cells in a table to compare purchasing quotes. This feature is in public preview. |
 
