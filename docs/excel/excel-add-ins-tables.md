@@ -1,7 +1,7 @@
 ---
 title: Create, read, and manage Excel tables with JavaScript
 description: Learn how to create, resize, read, sort, filter, and format Excel tables with the Excel JavaScript API.
-ms.date: 06/03/2026
+ms.date: 12/04/2026
 ms.topic: how-to
 ms.localizationpriority: medium
 ai-usage: ai-assisted
@@ -501,6 +501,10 @@ await Excel.run(async (context) => {
 ### New table
 
 :::image type="content" source="../images/excel-tables-create-from-json.png" alt-text="New table from imported JSON data in Excel.":::
+
+## Explore a sample that imports and formats sales data
+
+For an end-to-end example, explore the [Import and visualize sales data in Excel](https://github.com/OfficeDev/Office-Add-in-samples/tree/main/Samples/excel-track-sales) sample. It demonstrates how to import demo sales records filtered by product and date range into an Excel table, resize the table on subsequent imports, apply table styles, and show or hide worksheet columns using the Excel JavaScript API.
 
 ## See also
 
