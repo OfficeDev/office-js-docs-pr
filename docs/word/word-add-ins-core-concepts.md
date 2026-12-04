@@ -53,7 +53,7 @@ To understand how the content that you want your add-in to work with fits in the
 
 To explore these patterns in more depth, see the following related articles and samples:
 
-- [Sample: Convert between Word and Markdown](https://github.com/OfficeDev/Office-Add-in-samples/tree/main/Samples/word-markdown-conversion) - Import Markdown as editable Word content and export document content to Markdown using paragraphs, ranges, lists, and tables.
+- [Sample: Convert between Word and Markdown](https://github.com/OfficeDev/Office-Add-in-samples/tree/main/Samples/word-markdown-conversion)
 - [Sample: Import a Word document template with a Word add-in](import-template.md)
 - [Sample: Manage citations in a Word document using your Word add-in](citation-management.md)
 - [Work with events using the Word JavaScript API](word-add-ins-events.md)
