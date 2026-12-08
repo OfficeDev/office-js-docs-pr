@@ -215,7 +215,7 @@ Admin deployments are done by uploading the manifest to the Microsoft 365 admin 
 1. The next steps depend on what manifest is being used. 
 
     - **Unified manifest for Microsoft 365**: 
-        1. In the **App type** drop down box, select **App, Teams app, Office add-in, agent, or skill for Microsoft 365**.
+        1. In the **App type** drop down box, select **App, Teams app, Office Add-in, agent, or skill for Microsoft 365**.
         1. Use the file chooser control to navigate to and select the app package zip file.
         1. Follow the instructions on the page to complete the installation.
 
