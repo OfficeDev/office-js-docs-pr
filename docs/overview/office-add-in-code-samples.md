@@ -1,7 +1,7 @@
 ---
 title: Office Add-in code samples
 description: A list of Office Add-in code samples to help you learn and build your own add-ins.
-ms.date: 12/03/2026
+ms.date: 12/08/2026
 ms.localizationpriority: high
 ---
 
@@ -76,6 +76,12 @@ If your development background is in building VSTO Add-ins, the following sample
 | [Verify the color categories of a message or appointment before it's sent using Smart Alerts](https://github.com/OfficeDev/Office-Add-in-samples/tree/main/Samples/outlook-check-item-categories) | Use Outlook Smart Alerts to verify that required color categories are applied to a new message or appointment before it's sent. |
 | [Verify the sensitivity label of a message](https://github.com/OfficeDev/Office-Add-in-samples/tree/main/Samples/outlook-verify-sensitivity-label) | Use the sensitivity label API in an event-based add-in to verify and apply the **Highly Confidential** sensitivity label to applicable outgoing messages. |
 | [Invoke an Outlook add-in from an actionable message](https://github.com/OfficeDev/Office-Add-in-samples/blob/main/Samples/outlook-actionable-message) | Use an Adaptive Card in an actionable message to activate an add-in and display initialization context data. |
+
+## PowerPoint
+
+| Name | Description |
+|:-----|:------------|
+| [Insert Excel chart images from OneDrive into PowerPoint](https://github.com/OfficeDev/Office-Add-in-samples/tree/main/Samples/powerpoint-insert-chart) | Use MSAL.js nested app authentication (NAA) and Microsoft Graph to find Excel workbooks in OneDrive for Business, preview their charts, and insert a chart image into the selected slide with Office.js. |
 
 ## Word
 
