@@ -1,7 +1,7 @@
 ---
 title: Authenticate and authorize with the Office dialog API
 description: Learn how to use the Office dialog API to enable users to sign in to Google, Facebook, Microsoft 365, and other services protected by Microsoft Identity Platform.
-ms.date: 01/08/2026
+ms.date: 12/08/2026
 ms.localizationpriority: high
 ---
 
@@ -98,6 +98,7 @@ For more information about authentication and authorization libraries, see [Micr
 - [Office Add-in Microsoft Graph ASP.NET](https://github.com/OfficeDev/Office-Add-in-samples/tree/main/Samples/auth/Office-Add-in-Microsoft-Graph-ASPNET): An ASP.NET based add-in (Excel, Word, or PowerPoint) that uses the MSAL.NET library and the Authorization Code Flow to sign in and get an access token for Microsoft Graph data.
 - [Outlook Add-in Microsoft Graph ASP.NET](https://github.com/OfficeDev/Office-Add-in-samples/tree/main/Samples/auth/Outlook-Add-in-Microsoft-Graph-ASPNET): Just like the one above, but the Office application is Outlook.
 - [Office Add-in Microsoft Graph React](https://github.com/OfficeDev/Office-Add-in-samples/tree/main/Samples/auth/Office-Add-in-Microsoft-Graph-React): A NodeJS based add-in (Excel, Word, or PowerPoint) that uses the msal.js library and the Implicit Flow to sign in and get an access token for Microsoft Graph data.
+- [Insert Excel chart images from OneDrive into PowerPoint](https://github.com/OfficeDev/Office-Add-in-samples/tree/main/Samples/powerpoint-insert-chart): Uses MSAL.js nested app authentication (NAA) to access Microsoft Graph. If the sign-in popup can't open, it uses an Office dialog to authenticate and returns the access token to the task pane with `messageParent`.
 
 ## See also
 

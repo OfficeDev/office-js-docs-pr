@@ -1,7 +1,7 @@
 ---
 title: Office Add-in code samples
 description: A list of Office Add-in code samples to help you learn and build your own add-ins.
-ms.date: 11/30/2026
+ms.date: 12/08/2026
 ms.localizationpriority: high
 ---
 
@@ -53,7 +53,7 @@ If your development background is in building VSTO Add-ins, the following sample
 | [Open in Teams](https://github.com/OfficeDev/Office-Add-in-samples/tree/main/Samples/excel-open-in-teams) | Create a new Excel spreadsheet in Microsoft Teams containing data you define. |
 | [Insert an external Excel file and populate it with JSON data](https://github.com/OfficeDev/Office-Add-in-samples/tree/main/Samples/excel-insert-file) | Insert an existing template from an external Excel file into the currently open Excel workbook. Then, populate the template with data from a JSON web service. |
 | [Mail merge with an Excel add-in](https://github.com/OfficeDev/Office-Add-in-samples/blob/main/Samples/excel-add-in-mail-merge) | Create an Excel add-in that uses Microsoft Graph and Excel data to send bulk emails. |
-| [Import and visualize sales data in Excel](https://github.com/OfficeDev/Office-Add-in-samples/tree/main/Samples/excel-track-sales) | Shows how to import demo sales data filtered by product and date range into an Excel table, customize table styles and column visibility, and create and customize charts using the Excel JavaScript API. |
+| [Import and visualize sales data in Excel](https://github.com/OfficeDev/Office-Add-in-samples/tree/main/Samples/excel-track-sales) | Use a React task pane with Fluent UI React v9 controls to import demo sales data filtered by product and date range, customize table styles and column visibility, and create and customize native Excel charts using the Excel JavaScript API. |
 | [Create custom contextual tabs on the ribbon](https://github.com/OfficeDev/Office-Add-in-samples/tree/main/Samples/office-contextual-tabs) | Create a custom contextual tab on the ribbon in the Office UI. The sample creates a table, and when the user moves the focus inside the table, the custom tab is displayed. When the user moves outside the table, the custom tab is hidden. |
 | [Custom function sample using web worker](https://github.com/OfficeDev/Office-Add-in-samples/tree/main/Excel-custom-functions/web-worker) | Use web workers in custom functions to prevent blocking the UI of your Office Add-in. |
 | [Use storage techniques to access data from an Office Add-in when offline](https://github.com/OfficeDev/Office-Add-in-samples/tree/main/Samples/Excel.OfflineStorageAddin) | Implement localStorage to enable limited functionality for your Office Add-in when a user experiences lost connection. |
@@ -77,11 +77,18 @@ If your development background is in building VSTO Add-ins, the following sample
 | [Verify the sensitivity label of a message](https://github.com/OfficeDev/Office-Add-in-samples/tree/main/Samples/outlook-verify-sensitivity-label) | Use the sensitivity label API in an event-based add-in to verify and apply the **Highly Confidential** sensitivity label to applicable outgoing messages. |
 | [Invoke an Outlook add-in from an actionable message](https://github.com/OfficeDev/Office-Add-in-samples/blob/main/Samples/outlook-actionable-message) | Use an Adaptive Card in an actionable message to activate an add-in and display initialization context data. |
 
+## PowerPoint
+
+| Name | Description |
+|:-----|:------------|
+| [Insert Excel chart images from OneDrive into PowerPoint](https://github.com/OfficeDev/Office-Add-in-samples/tree/main/Samples/powerpoint-insert-chart) | Use MSAL.js nested app authentication (NAA) and Microsoft Graph to find Excel workbooks in OneDrive for Business, preview their charts, and insert a chart image into the selected slide with Office.js. |
+
 ## Word
 
 | Name                | Description         |
 |:--------------------|:--------------------|
 | [Automatically add labels with an add-in when a Word document opens](https://github.com/OfficeDev/Office-Add-in-samples/blob/main/Samples/word-add-label-on-open) | Configure a Word add-in to activate when a document opens. |
+| [Convert between Word and Markdown](https://github.com/OfficeDev/Office-Add-in-samples/tree/main/Samples/word-markdown-conversion) | Import Markdown as editable Word content and export document content to Markdown using paragraphs, ranges, lists, and tables. |
 | [Get, edit, and set OOXML content in a Word document with a Word add-in](https://github.com/OfficeDev/Office-Add-in-samples/tree/main/Samples/word-add-in-get-set-edit-openxml) | Get, edit, and set OOXML content in a Word document. The sample add-in provides a scratch pad to get Office Open XML for your own content and test your own edited Office Open XML snippets. |
 | [Import a Word document template with a Word add-in](https://github.com/OfficeDev/Office-Add-in-samples/tree/main/Samples/word-import-template) | Import templates in a Word document. |
 | [Load and write Open XML in your Word add-in](https://github.com/OfficeDev/Office-Add-in-samples/tree/main/Samples/word-add-in-load-and-write-open-xml) | Add a variety of rich content types to a Word document using the setSelectedDataAsync method with ooxml coercion type. The add-in also gives you the ability to show the Office Open XML markup for each sample content type right on the page. |
