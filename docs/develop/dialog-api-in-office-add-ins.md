@@ -1,7 +1,7 @@
 ---
 title: Use the Office dialog API in your Office Add-ins
 description: Learn the basics of creating a dialog box in an Office Add-in.
-ms.date: 09/28/2026
+ms.date: 12/08/2026
 ms.topic: how-to
 ms.localizationpriority: medium
 ---
@@ -179,8 +179,6 @@ function processMessage(arg) {
     // window.location.href = "/newPage.html";
 }
 ```
-
-For an example of an add-in that does this, see the [Insert Excel charts using Microsoft Graph in a PowerPoint add-in](https://github.com/OfficeDev/PowerPoint-Add-in-Microsoft-Graph-ASPNET-InsertChart) sample.
 
 ### Conditional messaging
 
@@ -446,6 +444,7 @@ All of the following samples use `displayDialogAsync`. Some have NodeJS-based se
 - [Office Add-in SAAS Monetization Sample](https://github.com/OfficeDev/office-add-in-saas-monetization-sample)
 - [Get Excel workbooks using Microsoft Graph and MSAL in an Outlook Add-in](https://github.com/OfficeDev/Office-Add-in-samples/tree/main/Samples/auth/Outlook-Add-in-Microsoft-Graph-ASPNET)
 - [Outlook Add-in SSO](https://github.com/OfficeDev/Office-Add-in-samples/tree/main/Samples/auth/Outlook-Add-in-SSO)
+- [Insert Excel chart images from OneDrive into PowerPoint](https://github.com/OfficeDev/Office-Add-in-samples/tree/main/Samples/powerpoint-insert-chart): Uses MSAL.js nested app authentication (NAA) and falls back to an Office dialog if the sign-in popup can't open.
 
 ## See also
 
