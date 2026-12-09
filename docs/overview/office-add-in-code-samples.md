@@ -93,6 +93,7 @@ If your development background is in building VSTO Add-ins, the following sample
 | [Import a Word document template with a Word add-in](https://github.com/OfficeDev/Office-Add-in-samples/tree/main/Samples/word-import-template) | Import templates in a Word document. |
 | [Load and write Open XML in your Word add-in](https://github.com/OfficeDev/Office-Add-in-samples/tree/main/Samples/word-add-in-load-and-write-open-xml) | Add a variety of rich content types to a Word document using the setSelectedDataAsync method with ooxml coercion type. The add-in also gives you the ability to show the Office Open XML markup for each sample content type right on the page. |
 | [Manage citations with your Word add-in](https://github.com/OfficeDev/Office-Add-in-samples/tree/main/Samples/word-citation-management) | Manage citations in a Word document. |
+| [Assemble a Statement of Work in Word](https://github.com/OfficeDev/Office-Add-in-samples/tree/main/Samples/word-document-assembly) | Assemble a Statement of Work using reusable OOXML content, customer content controls, a bundled project-costs document, and a configurable project team table. |
 
 ## Authentication, authorization, and single sign-on (SSO)
 
