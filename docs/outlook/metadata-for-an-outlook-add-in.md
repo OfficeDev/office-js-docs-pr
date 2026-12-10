@@ -1,7 +1,7 @@
 ﻿---
 title: Get and set metadata in an Outlook add-in
 description: Manage custom data in your Outlook add-in by using roaming settings, custom properties, or session data.
-ms.date: 06/23/2026
+ms.date: 12/09/2026
 ms.topic: how-to
 ms.localizationpriority: medium
 ---
@@ -127,6 +127,7 @@ Before you can use custom properties, you must load them by calling the `loadCus
  >
  > - Outlook on Mac doesn't cache custom properties. If the user's network goes down, add-ins in Outlook on Mac wouldn't be able to access their custom properties.
  > - In classic Outlook on Windows, custom properties saved while in compose mode only persist after the item being composed is closed or after `Office.context.mailbox.item.saveAsync` is called.
+ > - In classic Outlook on Windows with Cached Exchange Mode enabled, saving custom properties can overwrite changes made to the same message through Microsoft Graph. For details, see [Limitations in classic Outlook on Windows](microsoft-graph.md#limitations-in-classic-outlook-on-windows).
 
 ### Try the code example in Script Lab
 
