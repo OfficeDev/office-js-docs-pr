@@ -1,7 +1,7 @@
 ﻿---
 title: Get and set categories
 description: Programmatically create, apply, and manage Outlook item categories with an Outlook add-in.
-ms.date: 12/09/2026
+ms.date: 10/02/2025
 ms.topic: how-to
 ms.localizationpriority: medium
 ---
@@ -93,9 +93,7 @@ Office.context.mailbox.masterCategories.removeAsync(masterCategoriesToRemove, fu
 Use the item-level `item.categories` object to add, get, or remove categories on the current message or appointment.
 
 > [!IMPORTANT]
->
-> - A category must already exist in the master list before you can apply it. For more information, see [Manage categories in the master list](#manage-categories-in-the-master-list).
-> - In classic Outlook on Windows with Cached Exchange Mode enabled, Outlook's locally cached changes can overwrite category updates made through Microsoft Graph. To manage categories on the current item from an add-in, use the Outlook JavaScript API as shown in this article. For details, see [Limitations in classic Outlook on Windows](microsoft-graph.md#limitations-in-classic-outlook-on-windows).
+> A category must already exist in the master list before you can apply it. For more information, see [Manage categories in the master list](#manage-categories-in-the-master-list).
 
 ### Add categories to an item
 

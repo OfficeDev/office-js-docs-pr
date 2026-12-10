@@ -48,9 +48,7 @@ For more information on the Microsoft Graph API and its components, see [Use the
 
 ## Limitations in classic Outlook on Windows
 
-When Cached Exchange Mode is enabled in classic Outlook on Windows, changes made to a message through Microsoft Graph can be overwritten by Outlook's locally cached changes to the same message. A successful Microsoft Graph response doesn't guarantee that the changes will be preserved when Outlook subsequently saves its cached changes. This can affect both read and unread messages. Saving custom properties through an Outlook add-in can also trigger the conflicting update.
-
-Where available, use the Outlook JavaScript API instead of Microsoft Graph to modify the current item from an Outlook add-in. For example, a category applied through Microsoft Graph to a message selected in the reading pane can be removed when the user selects another message. To manage categories within the add-in, use the Outlook JavaScript API's [Categories object](/javascript/api/outlook/office.categories), as shown in [Get and set categories](categories.md). This recommendation applies to operations performed within the add-in; it isn't a replacement for Microsoft Graph operations performed by a separate backend service.
+When Cached Exchange Mode is enabled in classic Outlook on Windows, changes made to a message through Microsoft Graph can be overwritten by Outlook's locally cached changes to the same message. A successful Microsoft Graph response doesn't guarantee that the changes will be preserved when Outlook subsequently saves its cached changes. This can affect both read and unread messages. Saving custom properties through an Outlook add-in can also trigger the conflicting update. Where available, use the Outlook JavaScript API instead of Microsoft Graph to modify the current item from an Outlook add-in.
 
 ## See also
 
