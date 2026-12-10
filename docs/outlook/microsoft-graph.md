@@ -1,7 +1,7 @@
 ---
 title: Use the Microsoft Graph REST API from an Outlook add-in
 description: Learn how to access Microsoft Graph data from your Outlook add-in, including how to get an access token using nested app authentication and call the Microsoft Graph API.
-ms.date: 06/26/2026
+ms.date: 12/09/2026
 ms.topic: how-to
 ms.localizationpriority: medium
 ai-usage: ai-assisted
@@ -45,6 +45,10 @@ console.log(data.value); // Array of message objects
 ```
 
 For more information on the Microsoft Graph API and its components, see [Use the Microsoft Graph API](/graph/use-the-api).
+
+## Limitations in classic Outlook on Windows
+
+When Cached Exchange Mode is enabled in classic Outlook on Windows, changes made to a message through Microsoft Graph can be overwritten by Outlook's locally cached changes to the same message. A successful Microsoft Graph response doesn't guarantee that the changes will be preserved when Outlook subsequently saves its cached changes. This can affect both read and unread messages. Saving custom properties through an Outlook add-in can also trigger the conflicting update. Where available, use the Outlook JavaScript API instead of Microsoft Graph to modify the current item from an Outlook add-in.
 
 ## See also
 
