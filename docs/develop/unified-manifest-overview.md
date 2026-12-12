@@ -2,7 +2,7 @@
 title: Office Add-ins with the unified app manifest for Microsoft 365
 description: Get an overview of the unified app manifest for Microsoft 365 for Office Add-ins and its uses.
 ms.topic: overview
-ms.date: 10/14/2026
+ms.date: 12/14/2026
 ms.localizationpriority: high
 ---
 
@@ -17,7 +17,7 @@ This article introduces the unified app manifest for Microsoft 365. It assumes t
 
 Microsoft is making a number of improvements to the Microsoft 365 developer platform. These improvements provide more consistency in the development, deployment, installation, and administration of all types of apps for Microsoft 365, including Office Add-ins. These changes are compatible with existing add-ins.
 
-One important improvement is the ability to create a single unit of distribution for multiple types of apps for Microsoft 365 by using a single manifest and app package. For example, an Office Add-in can be combined with a custom Teams tab into a single app for Microsoft 365. 
+One important improvement is the ability to create a single unit of distribution for multiple types of apps for Microsoft 365 by using a single manifest and app package. For example, an Office Add-in can be combined with a custom Teams tab into a single app for Microsoft 365.
 
 > [!TIP]
 > Ready to get started with the unified manifest? Begin with [Build an Outlook add-in with the unified manifest for Microsoft 365](../quickstarts/outlook-quickstart-json-manifest.md).
@@ -33,7 +33,7 @@ Each of the base properties listed in the following table has more extensive doc
 |JSON property|Purpose|
 |:-----|:-----|
 |"$schema"| Identifies the manifest schema. |
-|[`"manifestVersion"`](/microsoft-365/extensibility/schema/root#manifestversion)| Version of the manifest schema. |  
+|[`"manifestVersion"`](/microsoft-365/extensibility/schema/root#manifestversion)| Version of the manifest schema. |
 |`"id"`| GUID of the App for Microsoft 365. |
 |[`"version"`](/microsoft-365/extensibility/schema/root#version)| Version of the App for Microsoft 365. The format must be `n.n.n` where each `n` can be no more than five digits.|
 |[`"name"`](/microsoft-365/extensibility/schema/root#name)| Public short and long names of the App for Microsoft 365. The short name appears at the top of an add-in's task pane. |
@@ -62,7 +62,7 @@ We're working hard to complete reference documentation for the `"extensions"` pr
 | `"ribbons.tabs"` | Configures custom ribbon tabs. |
 | [`"alternates"`](/microsoft-365/extensibility/schema/element-extensions#alternates) | Specifies backwards compatibility with an equivalent COM add-in, XLL, or both. Also specifies the main icons that are used to represent the add-in on older versions of Office. |
 | [`"runtimes"`](/microsoft-365/extensibility/schema/element-extensions#runtimes)  | Configures the [embedded runtimes](../testing/runtimes.md) that the add-in uses, including various kinds of add-ins that have little or no UI, such as custom function-only add-ins and [function commands](../design/add-in-commands.md#types-of-add-in-commands). |
-| [`"autoRunEvents"`](/microsoft-365/extensibility/schema/element-extensions#autorunevents) | Configures an event handler for a specified event. |
+| [`"autoRunEvents"`](/microsoft-365/extensibility/schema/element-extensions#autorunevents) | Configures an event handler for a specified event. For more information, see [Activate add-ins with events](event-based-activation.md). |
 | [`"keyboardShortcuts"`](/microsoft-365/extensibility/schema/element-extensions#keyboardshortcuts) | Defines custom keyboard shortcuts or key combinations to run specific actions. |
 
 ## Specify safe domains
@@ -97,11 +97,11 @@ The following add-in features aren't yet supported by the unified manifest, but 
 
 #### Excel, PowerPoint, and Word
 
-- **OnDocumentOpened** event.
+- The **OnDocumentOpened** event (named `"documentOpened"` in the unified manifest) is available for preview in Excel, PowerPoint, and Word on Windows, on Mac, and on the web. For more information, see [Activate add-ins with events](event-based-activation.md#excel-powerpoint-word-events).
 
 #### Outlook
 
-- **OnMessageReadWithCustomAttachment** event. 
+- **OnMessageReadWithCustomAttachment** event.
 - **OnMessageReadWithCustomHeader** event.
 - **Multi-item select** is supported in classic Outlook on Windows, but not for new Outlook on Windows or Outlook on the web.
 - **Spam reporting** is supported in classic Outlook on Windows, but not for new Outlook on Windows or Outlook on the web.
