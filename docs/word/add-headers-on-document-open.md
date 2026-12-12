@@ -1,7 +1,7 @@
 ﻿---
 title: Add headers when a document opens
 description: Learn how to develop a Word add-in that implements event-based activation to add headers when a document is opened.
-ms.date: 12/09/2026
+ms.date: 12/14/2026
 ms.topic: how-to
 ms.localizationpriority: medium
 ---
@@ -10,17 +10,71 @@ ms.localizationpriority: medium
 
 The following sections walk you through how to develop a Word add-in that automatically changes the document header when a new or existing document opens. While this specific add-in is for Word, the configuration of the manifest and the **webpack.config.js** file is the same for Excel and PowerPoint. For an overview of this event-based activation pattern, see [Activate add-ins with events](../develop/event-based-activation.md).
 
+> [!NOTE]
+> To try this scenario without building the add-in yourself, run the [completed sample](https://github.com/OfficeDev/Office-Add-in-samples/tree/main/Samples/word-add-label-on-open). Follow the sample's setup and admin deployment instructions to see automatic header changes and manually change headers from the task pane.
+
 ## Create a new add-in
 
-Create a new add-in by following the [Word add-in quick start](../quickstarts/word-quickstart-yo.md?tabs=yeoman), but note the following changes in the steps described there.
+Create a new add-in by following the [Word add-in quick start](../quickstarts/word-quickstart-yo.md), but note the following changes in the steps described there.
 
-- Use the guidance for the add-in only manifest. The unified manifest for Microsoft 365 doesn't yet support the `OnDocumentOpened` event that is used in this project.
-- When Yo Office prompts you to choose a language, select *JavaScript*.
-
-> [!NOTE]
-> For a completed version of the sample described in this walkthrough, see the [Automatically add labels with an add-in when a Word document opens sample in our samples GitHub repo](https://github.com/OfficeDev/Office-Add-in-samples/tree/main/Samples/word-add-label-on-open).
+- Use the guidance for your chosen manifest type.
+- If Yo Office prompts you to choose a script type, select either *JavaScript* or *TypeScript*. The code in this walkthrough works with both.
+- This feature requires admin deployment as described in [Deploy the add-in for testing](#deploy-the-add-in-for-testing).
 
 ## Configure the manifest
+
+Select the tab for the type of manifest you're using.
+
+# [Unified manifest for Microsoft 365](#tab/jsonmanifest)
+
+> [!NOTE]
+> The `documentOpened` event is available for preview in Excel, PowerPoint, and Word on Windows, on Mac, and on the web. For supported client versions, see the "Excel, PowerPoint, Word events" section in [Activate add-ins with events](../develop/event-based-activation.md#excel-powerpoint-word-events).
+
+1. In your code editor, open the quick start project you created, then open its **manifest.json** file.
+1. Ensure that the [`"authorization.permissions.resourceSpecific"`](/microsoft-365/extensibility/schema/root-authorization-permissions#resourcespecific) array contains a permission with `"name": "Document.ReadWrite.User"` and `"type": "Delegated"`. This permission allows the handler to read the document and change its headers.
+1. In the object in the `"extensions"` array, ensure that `"requirements.scopes"` contains `"document"`, which identifies Word.
+1. In the [`"extensions.runtimes"`](/microsoft-365/extensibility/schema/element-extensions#runtimes) array, replace the `"CommandsRuntime"` object with the following code. Word on the web and on Mac use the HTML page in `"code.page"` while Word on Windows uses the JavaScript-only runtime and loads the file in `"code.script"`. The `"short"` lifetime lets the runtime shut down when the event handler completes. For more information, see [Runtimes in Office Add-ins](../testing/runtimes.md).
+
+    ```json
+    {
+      "id": "CommandsRuntime",
+      "type": "general",
+      "code": {
+        "page": "https://localhost:3000/commands.html",
+        "script": "https://localhost:3000/public/commands.js"
+      },
+      "lifetime": "short",
+      "actions": [
+        {
+          "id": "changeHeader",
+          "type": "executeFunction"
+        },
+        {
+          "id": "registerOnParagraphChanged",
+          "type": "executeFunction"
+        }
+      ]
+    }
+    ```
+
+1. After the `"ribbons"` array in the `"extensions"` object, add the following [`"autoRunEvents"`](/microsoft-365/extensibility/schema/extension-auto-run-events-array) array. The `"actionId"` must match the `"id"` of the runtime action.
+
+    ```json
+    "autoRunEvents": [
+      {
+        "events": [
+          {
+            "type": "documentOpened",
+            "actionId": "changeHeader"
+          }
+        ]
+      }
+    ]
+    ```
+
+1. Save your changes.
+
+# [Add-in only manifest](#tab/xmlmanifest)
 
 To enable an event-based add-in, you must configure the following elements in the `VersionOverridesV1_0` node of the manifest. Note the following about the new markup which is provided below.
 
@@ -117,12 +171,14 @@ Use the following sample manifest code to update your project.
 
 1. Save your changes.
 
+---
+
 ## Implement the event handler
 
 To enable your add-in to act when the `OnDocumentOpened` event occurs, you must implement a JavaScript event handler. In this section, you'll create the `changeHeader` function, which adds a "Public" header to new documents or a "Highly Confidential" header to existing documents that already have content.
 
-1. In the **./src/commands** folder, open the file named **commands.js**.
-1. Replace the entire contents of **commands.js** with the following JavaScript code.
+1. In the **./src/commands** folder, open **commands.js** (or **commands.ts** if your project uses TypeScript).
+1. Replace the entire contents of the file with the following code.
 
     ```javascript
       /*
@@ -130,24 +186,24 @@ To enable your add-in to act when the `OnDocumentOpened` event occurs, you must 
       * See LICENSE in the project root for license information.
       */
       /* global global, Office, self, window */
-      
+
       Office.onReady(() => {
         // If needed, Office.js is ready to be called.
       });
-      
+
       async function changeHeader(event) {
         await Word.run(async (context) => {
           const body = context.document.body;
           body.load("text");
           await context.sync();
-  
+
           if (body.text.length === 0) {
-          // For new or empty documents, make a "Public" header. 
+          // For new or empty documents, make a "Public" header.
             const header = context.document.sections.getFirst().getHeader(Word.HeaderFooterType.primary);
             const firstPageHeader = context.document.sections.getFirst().getHeader(Word.HeaderFooterType.firstPage);
             header.clear();
             firstPageHeader.clear();
-  
+
             header.insertParagraph("Public - The data is for the public and shareable externally", "Start");
             firstPageHeader.insertParagraph("Public - The data is for the public and shareable externally", "Start");
             header.font.color = "#07641d";
@@ -166,11 +222,11 @@ To enable your add-in to act when the `OnDocumentOpened` event occurs, you must 
             await context.sync();
           }
         });
-      
+
         // Calling event.completed is required. event.completed lets the platform know that processing has completed.
         event.completed();
       }
-      
+
       async function paragraphChanged() {
         await Word.run(async (context) => {
           const results = context.document.body.search("110");
@@ -182,7 +238,7 @@ To enable your add-in to act when the `OnDocumentOpened` event occurs, you must 
             header.insertParagraph("Public - The data is for the public and shareable externally", "Start");
             const font = header.font;
             font.color = "#07641d";
-      
+
             await context.sync();
           } else {
             const header = context.document.sections.getFirst().getHeader(Word.HeaderFooterType.primary);
@@ -190,12 +246,12 @@ To enable your add-in to act when the `OnDocumentOpened` event occurs, you must 
             header.insertParagraph("Highly Confidential - The data must be secret or in some way highly critical", "Start");
             const font = header.font;
             font.color = "#f8334d";
-  
+
             await context.sync();
           }
         });
       }
-      
+
       async function registerOnParagraphChanged(event) {
         await Word.run(async (context) => {
           let eventContext = context.document.onParagraphChanged.add(paragraphChanged);
@@ -204,10 +260,18 @@ To enable your add-in to act when the `OnDocumentOpened` event occurs, you must 
         // Calling event.completed is required. event.completed lets the platform know that processing has completed.
         event.completed();
       }
-            
+
       Office.actions.associate("changeHeader", changeHeader);
       Office.actions.associate("registerOnParagraphChanged", registerOnParagraphChanged);
     ```
+
+    > [!NOTE]
+    > If your project uses TypeScript, replace the function declaration lines with the following code.
+    >
+    > ```typescript
+    > async function changeHeader(event: { completed(): void }) {
+    > async function registerOnParagraphChanged(event: { completed(): void }) {
+    > ```
 
 1. Save your changes.
 
@@ -256,31 +320,47 @@ The **webpack.config.js** file needs to be configured so that it creates distinc
     },
     ```
 
-## Install the sample for testing
+## Deploy the add-in for testing
 
-1. In a command prompt, navigate to the root of the project.
-1. Run `npm run build:dev`.
-1. Run `npm run dev-server`.
+Event-based activation add-ins require admin deployment to run. Sideloading can be used to test the task pane, but it doesn't enable event-based activation.
+
+1. If you're using the unified manifest, create an [app package](../overview/app-package-for-microsoft-365.md) that contains your updated **manifest.json** at the root of the zip file and the two icon files referenced by its `"icons"` property. Preserve the icons' relative paths in the package.
+1. Sign in to the Microsoft 365 admin portal as an administrator.
 1. In the Microsoft 365 admin portal, expand the **Settings** section in the navigation pane then select **Integrated apps**.
 1. On the **Integrated apps** page, choose the **Upload custom apps** action.
-1. On the **Upload Apps to deploy** page, select **Office Add-in with an XML manifest** from the **App type** drop down.
-1. In the **Choose how to upload app** section, select **Upload manifest file (.xml) from device**.
-1. Use the file picker to navigate to the root of the project and then select the `manifest.xml` file.
+1. Upload the appropriate file for your manifest type.
+
+    - **Unified manifest for Microsoft 365**: In the **App type** drop down, select **App, Teams app, Office Add-in, agent, or skill for Microsoft 365**, then select your app package zip file.
+    - **Add-in only manifest**: In the **App type** drop down, select **Office Add-in with an XML manifest**. In the **Choose how to upload app** section, select **Upload manifest file (.xml) from device**, then select the **manifest.xml** file from the root of the project.
 1. Select **Just me** as the user.
 1. Follow the instructions on screen to finish the deployment.
 
 > [!IMPORTANT]
-> You cannot run the add-in until after it has propagated to a platform. Propagation to Word on the web can take several hours, typically 2 to 3 hours. Propagation to Word on Windows can take 24 hours, typically 6 to 12 hours.
+> After deploying the add-in, you can test it in Word on the web right away. Word on Windows and on Mac can take up to 24 hours to synchronize with the app catalog in your Microsoft 365 tenant.
 >
 > To test whether the add-in has propagated, see [Try it out](#try-it-out).
 
 ## Try it out
 
-1. In either Word on the web or Word on Windows, try opening both new and existing Word documents. If the add-in has propagated to the platform, headers should automatically be added when the document opens, and there should be a **My Add-in** button in an **Event-activated add-in** group on the **Home** tab of the ribbon. If these things don't happen, propagation to the platform hasn't completed. Close Word and try again in a while.
-1. Select the **My add-ins** button to open the task pane.
+1. In a command prompt, navigate to the root of the project.
+1. Run `npm run build:dev`.
+1. Run `npm run dev-server`. This starts a local HTTPS server that serves the add-in's files so Word can load and run the add-in. Keep the server running while you test.
+1. In Word on the web, on Windows, or on Mac, open a blank document. A "Public" header is added automatically.
+1. Open a document that already has body text. A "Highly Confidential" header is added automatically.
+1. Find the task pane button configured by your manifest. With the add-in only manifest shown in this article, it's the **My Add-in** button in the **Event-activated add-in** group. With the unified manifest, the button retains the name and group from the quick start. Follow the guidance for your platform.
+
+    - **Word on the web**: Find the task pane button on the **Home** tab.
+    - **Word on Windows or on Mac**: Check the **Home** tab and the **Add-ins** flyout.
+        - If the button is already on the **Home** tab, continue to the next step.
+        - If the add-in appears only in the **Add-ins** flyout, select it to add it to the ribbon, then continue to the next step.
+        - If the add-in isn't listed in either location, allow more time for catalog synchronization, then check again.
+
+1. Select the task pane button to open the task pane.
 1. Select any of the links on the task pane to add or change the header.
 
-> [!IMPORTANT] 
+When you finish testing, stop the dev server with <kbd>Ctrl</kbd>+<kbd>C</kbd> in the terminal where it's running.
+
+> [!IMPORTANT]
 > When you're finished working with the sample, [uninstall it](#uninstall-the-add-in).
 
 ## Uninstall the add-in
@@ -293,10 +373,10 @@ To uninstall the add-in, take the following steps:
 1. On the **Remove apps** page, confirm that you want to remove the app and select **Remove**.
 1. On the **Successfully removed** page, select **Done**.
 
-> [!IMPORTANT] 
-> Uninstallation must propagate to the platforms just as installation does. Propagation to Word on the web can take several hours, typically 2 to 3 hours. Propagation to Word on Windows can take 24 hours, typically 6 to 12 hours.
+> [!IMPORTANT]
+> Uninstallation must propagate to the platforms just as installation does. Propagation to Word on the web can take several hours, typically 2 to 3 hours. Propagation to Word on Windows and on Mac can take 24 hours, typically 6 to 12 hours.
 >
-> To test if uninstallation has propagated, open a Word file on the platform. If the **My Add-in** button in an **Event-activated add-in** group is still on the **Home** tab of the ribbon, propagation hasn't happened. Close Word and try again in a while.
+> To test if uninstallation has propagated, open a Word file on the platform. If the add-in's task pane button is still on the **Home** tab of the ribbon, propagation hasn't happened. Close Word and try again in a while.
 
 ## See also
 

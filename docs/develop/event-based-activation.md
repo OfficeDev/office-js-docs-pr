@@ -1,7 +1,7 @@
 ---
 title: Activate add-ins with events
 description: Learn how to develop an Office Add-in that implements event-based activation.
-ms.date: 12/09/2026
+ms.date: 12/14/2026
 ms.topic: concept-article
 ms.localizationpriority: medium
 ---
@@ -45,16 +45,15 @@ The following tables list events that are currently available and the supported 
 
 | Event canonical name</br>and add-in only manifest name | Unified manifest for Microsoft 365 name | Description | Supported clients and channels |
 | ----- | ----- | ----- | ----- |
-| `OnDocumentOpened` | *Not yet supported* | Occurs when a user opens a document or creates a new document, spreadsheet, or presentation. | <ul><li>Office on the web</li><li>Office on Windows</li><li>Office on Mac will be available later</li></ul>|
+| `OnDocumentOpened` | `documentOpened` (preview)<sup>1</sup> | Occurs when a user opens a document or creates a new document, spreadsheet, or presentation. This event has application-wide scope. To compare it with document-specific activation, see [`OnDocumentOpened` event activation scope](#ondocumentopened-event-activation-scope).<br><br>For an example of an add-in that activates with the `OnDocumentOpened` event, see [Automatically add labels with an add-in when any Word document opens](https://github.com/OfficeDev/Office-Add-in-samples/tree/main/Samples/word-add-label-on-open). For step-by-step guidance, see [Add headers when a document opens](../word/add-headers-on-document-open.md). | <ul><li>Office on the web</li><li>Office on Windows</li><li>Office on Mac</li></ul> |
 
-For an example of an add-in that activates with this event, see [word-add-label-on-open](https://github.com/OfficeDev/Office-Add-in-samples/tree/main/Samples/word-add-label-on-open).
-
-> [!TIP]
-> By using the `OnDocumentOpened` event, an add-in can be configured in the manifest to run code when *any* document opens. This feature has *Office application scope*. After the add-in is installed by a Microsoft 365 admin in the Admin portal of the Microsoft 365 tenant, the add-in launches and runs code on *every* Office document that is opened in the Office applications that the add-in is configured, in the manifest, to support. This feature is distinct from three similar features:
+> [!NOTE]
+> <sup>1</sup> The `documentOpened` event in the unified manifest is available for preview in Excel, PowerPoint, and Word on Windows, on Mac, and on the web.
 >
-> - An add-in can programmatically configure itself to run code when a document opens. The technique has *document scope*, meaning that it must be applied to each document individually. For more information, see [Configure a document to run code when it opens](run-code-on-document-open.md).
-> - An add-in can programmatically configure a document to automatically open the add-in's task pane when the document opens. This feature also must be applied to each document individually. For more information, see [Automatically open a task pane with a document](automatically-open-a-task-pane-with-a-document.md).
-> - An add-in can be configured in the manifest to open its task pane *when the add-in is installed* by an end user. This feature is scoped to a *single document*: the one that is open when the add-in is installed. For more information, see [Automatically open a task pane when an add-in is installed](automatically-open-on-installation.md).
+> - **Windows**: Version 2701 (Build 20802.20000).
+> - **Mac**: Version 16.120.0 (Build 26120835).
+>
+> To test the `documentOpened` event while in preview, follow the instructions in the [Microsoft 365 Insider Program Handbook](https://techcommunity.microsoft.com/kb/microsoft-365-insider-kb/microsoft-365-insider-handbook/4401152) to join the program and select the **Beta Channel**.
 
 ### Outlook events
 
@@ -105,13 +104,21 @@ As you develop an event-based add-in, be mindful of the following feature behavi
 
 - Event-based add-ins require an internet connection to be able to launch when a specific event occurs. Add-in event handlers are expected to be short-running, lightweight, and as noninvasive as possible. After activation, your add-in will time out within approximately 300 seconds, the maximum length of time allowed for running event-based add-ins. To signal that your add-in has completed processing a launch event, your associated event handler must call the [event.completed](/javascript/api/outlook/office.mailboxevent#outlook-office-mailboxevent-completed-member(1)) method. (Note that code included after the `event.completed` statement isn't guaranteed to run.) Each time an event that your add-in handles is triggered, the add-in is reactivated and runs the associated event handler, and the timeout window is reset. The add-in ends after it times out, or the user closes the compose window or sends the item.
 
-- The behavior of multiple add-ins that subscribe to the same event isn't deterministic. Outlook launches the add-ins in no particular order. For Excel, PowerPoint, and Word, only one random add-in will be activated. For example, if multiple Word add-ins that handle `OnDocumentOpened`, only one of those handlers will run.
-
-- Currently, only five event-based add-ins can be actively running.
+- The behavior of multiple add-ins that handle the same event depends on the Office application.
+  - **Excel, PowerPoint, and Word**: Each time a document opens, up to five event-based add-ins that handle the `OnDocumentOpened` event can run automatically. These add-ins must be deployed by an administrator and assigned and available to the signed-in user. Excel, PowerPoint, and Word each enforce this limit independently. Event-based add-ins running in other documents or earlier in the same application session don't count toward this limit. It doesn't limit how many add-ins an administrator can deploy or a user can have installed.
+  - **Outlook**: Up to five event-based add-ins can be actively running. Outlook launches the add-ins in no particular order.
 
 - In all supported Outlook clients, the user must remain on the current mail item where the add-in was activated for it to complete running. Navigating away from the current item (for example, switching to another compose window or tab) terminates the add-in operation. However, an add-in that activates on the `OnMessageSend` event handles item switching differently depending on which Outlook client it's running on. To learn more, see the "User navigates away from current message" section of [Handle OnMessageSend and OnAppointmentSend events in your Outlook add-in with Smart Alerts](../outlook/onmessagesend-onappointmentsend-events.md#user-navigates-away-from-current-message).
 
 - In addition to item switching, an event-based add-in also ceases operation when the user sends the message or appointment they're composing.
+
+### `OnDocumentOpened` event activation scope
+
+By using the `OnDocumentOpened` event, an add-in can be configured in the manifest to run code when *any* document opens. This feature has *Office application scope*. After the add-in is installed by a Microsoft 365 admin in the Admin portal of the Microsoft 365 tenant, the add-in launches and runs code on *every* Office document that is opened in the Office applications that the add-in is configured, in the manifest, to support. This feature is distinct from three similar features:
+
+- An add-in can programmatically configure itself to run code when a document opens. The technique has *document scope*, meaning that it must be applied to each document individually. For more information, see [Configure a document to run code when it opens](run-code-on-document-open.md).
+- An add-in can programmatically configure a document to automatically open the add-in's task pane when the document opens. This feature also must be applied to each document individually. For more information, see [Automatically open a task pane with a document](automatically-open-a-task-pane-with-a-document.md).
+- An add-in can be configured in the manifest to open its task pane *when the add-in is installed* by an end user. This feature is scoped to a *single document*: the one that is open when the add-in is installed. For more information, see [Automatically open a task pane when an add-in is installed](automatically-open-on-installation.md).
 
 ### Event-based add-in limitations in Excel, PowerPoint, Word, and classic Outlook on Windows
 
@@ -125,12 +132,6 @@ When developing an event-based add-in to run on a Windows client, be mindful of 
   Note that a large JavaScript bundle may cause issues with the performance of your add-in. We recommend preprocessing heavy operations, so that they're not included in your event-handling code.
 - When the JavaScript function specified in the manifest to handle an event runs, code in `Office.onReady()` and `Office.initialize` isn't run. We recommend adding any startup logic needed by event handlers, such as checking the user's client version, to the event handlers instead.
 - In Outlook, when composing a message initiated by a [return email link](https://support.microsoft.com/office/86cea017-8f4e-4f20-85aa-0683779ccb0a) (`mailto` link), retrieving the recipients from the To, Cc, or Bcc field in the `OnNewMessageCompose` event handler may return an empty array. This happens if Outlook hasn't completed resolving the email addresses of the recipients by the time the `OnNewMessageCompose` event occurs. To work around this, check for recipients in the `OnMessageRecipientsChanged` event handler instead.
-
-### Event-based add-in limitations in Excel, PowerPoint, and Word
-
-The following platforms or features are not yet supported.
-
-- Office on Mac
 
 ### Event-based add-in limitations in Outlook on the web and the new Outlook on Windows
 
@@ -212,14 +213,14 @@ Admin deployments are done by uploading the manifest to the Microsoft 365 admin 
 
 1. In the admin portal, expand the **Settings** section in the navigation pane then select **Integrated apps**.
 1. On the **Integrated apps** page, choose the **Upload custom apps** action.
-1. The next steps depend on what manifest is being used. 
+1. The next steps depend on what manifest is being used.
 
-    - **Unified manifest for Microsoft 365**: 
+    - **Unified manifest for Microsoft 365**:
         1. In the **App type** drop down box, select **App, Teams app, Office Add-in, agent, or skill for Microsoft 365**.
         1. Use the file chooser control to navigate to and select the app package zip file.
         1. Follow the instructions on the page to complete the installation.
 
-    - **Add-in only manifest**: 
+    - **Add-in only manifest**:
         1. In the **App type** drop down box, select **Office Add-in with an XML manifest**.
         1. Use the file chooser control to navigate to and select the manifest.
         1. Follow the instructions on the page to complete the installation.
