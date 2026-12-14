@@ -1,7 +1,7 @@
 ---
 title: Combine Copilot with Office JavaScript Library actions (preview)
 description: Get an overview of why and how to enable Copilot to invoke Office.js actions.
-ms.date: 12/05/2026
+ms.date: 01/06/2027
 ms.topic: overview
 ms.localizationpriority: medium
 ---
@@ -11,12 +11,20 @@ ms.localizationpriority: medium
 Office JavaScript Library (Office.js) *actions* are JavaScript functions that are invoked from Copilot in Office and call [Office.js APIs](../develop/understand-the-javascript-api-for-office.md) to read and write to an open Office document. Enabling Copilot to invoke Office.js actions provides two benefits:
 
 - Copilot becomes a natural language interface for your JavaScript functions.
-- Copilot can pass parameters to the JavaScript it invokes, which isn't possible when a [function command](add-in-commands.md#types-of-add-in-commands) is invoked from a button or menu item.
+- Copilot can pass parameters to the JavaScript it invokes, which isn't possible when a [function command](add-in-commands.md#types-of-add-in-commands) is invoked from a button or menu item. [Custom skills (Preview)](../excel/excel-skills.md) can include your Office.js-calling code, but your functions can't accept parameters. 
 
 > [!NOTE]
 > Office.js actions are in preview and only supported in Excel. Don't use them in a production app for Microsoft 365.
 
 ## Scenarios
+
+Copilot in Excel can read and write to the current workbook natively, and custom skills can also include your Office.js code, so it's important to understand the four types of scenarios in which you should create an Office.js action.
+
+- **Destructive action is needed**: Copilot in Excel cannot natively do anything destructive such as delete a worksheet, nor can a custom skill. 
+- **Deterministic functionality is needed**: Copilot in Excel is non-deterministic. It won't necessarily make the same reads or writes to a workbook even when given the same prompt. Using an action ensures that the interaction with the workbook is exactly what you code and uses exactly the parameters that you specify every time the action is invoked. custom skills can include your Office.js code, but the skill is non-deterministic too: it may occasionally disobey its instructions and generate its own Office.js-calling code, or not call any Office.js API at all. Users directly invoke actions by name, eliminating the non-deterministic instructional layer. (Note also that currently users cannot pass parameters to Office.js-based skills.)
+- **External resources are needed**: Copilot in Excel can't natively call out to external data sources, services, or APIs. But custom actions can. The JavaScript in a custom skill also cannot call external resources. (A skill can insert custom functions that call external resources. See [Create a Copilot skill for Excel that uses custom functions (preview)](excel-copilot-custom-functions-skill.md).)
+- **Special knowledge is required**: 
+
 
 The following are some selected ways in which enabling Copilot to invoke Office.js actions enhances the value of an app to users.
 
