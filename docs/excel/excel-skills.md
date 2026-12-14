@@ -1,7 +1,7 @@
 ---
 title: Overview of Copilot skills for Excel (preview)
 description: Learn how to create agent skills that call the Office JavaScript Library (Office.js) that can be plugged into Copilot agents in Excel.
-ms.date: 08/13/2026
+ms.date: 11/04/2026
 ms.topic: overview
 ms.custom: scenarios:getting-started
 ms.localizationpriority: high
@@ -9,7 +9,9 @@ ms.localizationpriority: high
 
 # Overview of Copilot skills for Excel (preview)
 
-You can create custom skills to accomplish complex tasks for AI agents and Copilot for Excel. Optionally, these skills can use the Office JavaScript Library (Office.js).
+As a developer, you can create a custom skill to accomplish complex tasks for AI agents and Copilot for Excel, and distribute it as an app for Microsoft 365. Optionally, these skills can use the Office JavaScript Library (Office.js).
+
+[!INCLUDE [skills distinction tip](../includes/skills-distinction-tip.md)]
 
 > [!NOTE]
 > Custom skills for Excel are in preview and require version 2608 (Build 20305.20002) or later. They are available in only the **Beta** and **Current Channel (Preview)** channels, through the [Microsoft 365 Insider Program](https://techcommunity.microsoft.com/kb/microsoft-365-insider-kb/microsoft-365-insider-handbook/4401152). Don't use them in a production Copilot extension.

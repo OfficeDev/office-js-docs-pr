@@ -1,7 +1,7 @@
 ---
 title: Create a Copilot skill for Excel that uses custom functions (preview)
 description: Learn how to create a Copilot skill for Excel that inserts formulas that call custom functions.
-ms.date: 12/01/2026
+ms.date: 11/04/2026
 ms.topic: tutorial
 ms.custom: scenarios:getting-started
 ms.localizationpriority: medium
@@ -11,6 +11,8 @@ ai-usage: ai-assisted
 # Create a Copilot skill for Excel that uses custom functions (preview)
 
 In this tutorial, you create a Copilot skill for Excel that uses Office.js to compare quotes in different currencies. The skill finds a table of vendor quotes, converts each quote to the workbook's reporting currency, and classifies each quote against its budget. The calculations use custom functions that get the latest exchange rate and determine the budget status.
+
+[!INCLUDE [skills distinction tip](../includes/skills-distinction-tip.md)]
 
 > [!NOTE]
 > - This tutorial assumes that you're familiar with [Overview of Copilot skills for Excel (preview)](excel-skills.md), [Create custom functions in Excel](custom-functions-overview.md), and [Build plugins for Copilot Cowork](/microsoft-365/copilot/cowork/cowork-plugin-development). Although the latter article is in the context of Cowork, the general packaging, manifest, icon, installation, and publishing guidance in that article also applies to Excel skills. This tutorial focuses on the Excel-specific pieces and uses the same plugin package model described in that article.
