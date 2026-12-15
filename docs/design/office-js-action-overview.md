@@ -18,29 +18,13 @@ Office JavaScript Library (Office.js) *actions* are JavaScript functions that ar
 
 ## Scenarios
 
-Copilot in Excel can read and write to the current workbook natively, and custom skills can also include your Office.js code, so it's important to understand the four types of scenarios in which you should create an Office.js action.
+Copilot in Excel can read and write to the current workbook natively, and custom skills can also include your Office.js code, so it's important to understand the scenarios in which you should create an Office.js action.
 
 - **Destructive action is needed**: Copilot in Excel cannot natively do anything destructive such as delete a worksheet, nor can a custom skill. 
 - **Deterministic functionality is needed**: Copilot in Excel is non-deterministic. It won't necessarily make the same reads or writes to a workbook even when given the same prompt. Using an action ensures that the interaction with the workbook is exactly what you code and uses exactly the parameters that you specify every time the action is invoked. custom skills can include your Office.js code, but the skill is non-deterministic too: it may occasionally disobey its instructions and generate its own Office.js-calling code, or not call any Office.js API at all. Users directly invoke actions by name, eliminating the non-deterministic instructional layer. (Note also that currently users cannot pass parameters to Office.js-based skills.)
+- **Trusted insertion of data**: If you prompt a typical AI engine with a question, it combines information it finds and compose an answer; a process that can introduce inaccuracies. But Copilot, invoking an Office.js action, can insert data *unchanged* from a trusted source. 
 - **External resources are needed**: Copilot in Excel can't natively call out to external data sources, services, or APIs. But custom actions can. The JavaScript in a custom skill also cannot call external resources. (A skill can insert custom functions that call external resources. See [Create a Copilot skill for Excel that uses custom functions (preview)](excel-copilot-custom-functions-skill.md).)
-- **Special knowledge is required**: 
-
-
-The following are some selected ways in which enabling Copilot to invoke Office.js actions enhances the value of an app to users.
-
-- **Learning how to use the app's functionality**: When a user needs to perform multiple steps or tasks to achieve a goal, the chat interface of Copilot can ease the process of getting started. For example, consider a used appliance firm that needs to have a table row of data about each item in a shipment of used refrigerators. Creating these rows can be time-consuming and labor-intensive. But Copilot, using an Office.js action, can be prompted to produce a first draft table with an example row and insert it into an Excel workbook. Moreover (when support for Office.js actions is extended to Word), consider a legal firm that needs to have a list of questions that must be answered about each lease that it prepares. Copilot, using an Office.js action, can be prompted to produce a first draft list of questions and insert them into a Word document.
-
-- **Content analysis**: Copilot can be used to analyze the content of a spreadsheet and take action depending on what it finds. The following are examples.
-
-   - Copilot analyzes a table in a spreadsheet, when data implies certain actions must be taken, either in the spreadsheet itself or elsewhere in the customer's business systems. The user might say "Review the spreadsheet for any items I missed on the audit list."
-   - When support for Office.js actions is extended to Word, Copilot analyzes a Request for Proposal and then fetches the answers to questions in the RFP from a backend system. The user simply prompts Copilot to "Fill in the answers you know to the questions."
-
-
-- **Trusted insertion of data**: If you prompt a typical AI engine with a question, it combines information it finds and compose an answer; a process that can introduce inaccuracies. But Copilot, invoking an Office.js action, can insert data *unchanged* from a trusted source. Some examples:
-
-   - Consider an Office.js action that manages the inventory of digital assets. In Copilot chat, a user prompts: "Insert a table of our color photos with the name of each, the number of times it was downloaded, and its size in megabytes, sorted in order from most downloaded." The action then fetches this data, unchanged, from the system of record and inserts the table into an Excel spreadsheet.
-   - When support for Office.js actions is extended to Word, consider an Office.js action that enables the insertion of legal research into Word where it can then be edited. A user prompts Copilot: "In what circumstances can a lease of residential space in Indiana be broken unilaterally by the lessor?" The action then fetches content, unchanged, from precedents and statutes.
-
+- **Special knowledge is required**: Copilot in Excel cannot know information that is known to your company or ISV. But your custom action can know it or fetch it. The example action described in []() uses knowledge of Contoso's standard formatting for tables.
 
 ## The relation of Copilot to Office.js
 
