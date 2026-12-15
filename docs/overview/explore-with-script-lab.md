@@ -1,7 +1,7 @@
 ---
 title: Explore Office JavaScript API using Script Lab
 description: Use Script Lab to explore the Office JS API and to prototype functionality.
-ms.date: 12/01/2026
+ms.date: 12/15/2026
 ms.topic: concept-article
 ms.custom: scenarios:getting-started
 ms.localizationpriority: high
@@ -16,6 +16,9 @@ Script Lab is a free tool for anyone to learn how to develop Office Add-ins. Scr
 
 > [!div class="nextstepaction"]
 > [Get Script Lab for Outlook](https://appsource.microsoft.com/product/office/wa200001603)
+
+> [!IMPORTANT]
+> Script Lab is moving to a new hosting domain. When you open the updated Script Lab app, you may be prompted to migrate your existing snippets or start fresh. To keep your saved snippets, select the migration option and follow the instructions in Script Lab.
 
 See Script Lab in action in this one-minute YouTube video.
 [:::image type="content" source="../images/screenshot-wide-youtube.png" alt-text="Preview video showing Script Lab running in Excel, Word, and PowerPoint.":::](https://aka.ms/scriptlabvideo)
