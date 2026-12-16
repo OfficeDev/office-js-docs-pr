@@ -1,7 +1,7 @@
 ﻿---
 title: Add headers when a document opens
 description: Learn how to develop a Word add-in that implements event-based activation to add headers when a document is opened.
-ms.date: 09/02/2026
+ms.date: 12/09/2026
 ms.topic: how-to
 ms.localizationpriority: medium
 ---
@@ -263,7 +263,7 @@ The **webpack.config.js** file needs to be configured so that it creates distinc
 1. Run `npm run dev-server`.
 1. In the Microsoft 365 admin portal, expand the **Settings** section in the navigation pane then select **Integrated apps**.
 1. On the **Integrated apps** page, choose the **Upload custom apps** action.
-1. On the **Upload Apps to deploy** page, select **Office Add-in** from the **App type** drop down.
+1. On the **Upload Apps to deploy** page, select **Office Add-in with an XML manifest** from the **App type** drop down.
 1. In the **Choose how to upload app** section, select **Upload manifest file (.xml) from device**.
 1. Use the file picker to navigate to the root of the project and then select the `manifest.xml` file.
 1. Select **Just me** as the user.

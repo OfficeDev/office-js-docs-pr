@@ -1,7 +1,7 @@
 ---
 title: Authentication for custom functions without a shared runtime
 description: Learn how to authenticate users in Excel custom functions that run in a JavaScript-only runtime and share access tokens with a task pane.
-ms.date: 07/10/2026
+ms.date: 12/15/2026
 ms.topic: how-to
 ms.localizationpriority: medium
 ai-usage: ai-assisted
@@ -30,7 +30,7 @@ The following workflow is typical for custom functions that don't use a shared r
 
 ## Try it with a sample
 
-Use the [Using OfficeRuntime.storage in custom functions](https://github.com/OfficeDev/Office-Add-in-samples/tree/main/Excel-custom-functions/AsyncStorage) sample to test token storage and retrieval between custom functions and a task pane.
+Use the [Using OfficeRuntime.storage in custom functions](https://github.com/OfficeDev/Office-Add-in-samples/tree/main/Samples/Excel-custom-functions/Storage) sample to test token storage and retrieval between custom functions and a task pane.
 
 ## Dialog API
 

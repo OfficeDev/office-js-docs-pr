@@ -1,7 +1,7 @@
 ---
 title: Manage sensitivity labels in Office Add-ins
 description: Learn how to manage sensitivity labels in Excel, Outlook, PowerPoint, and Word add-ins.
-ms.date: 11/06/2026
+ms.date: 12/03/2026
 ms.topic: how-to
 ms.localizationpriority: medium
 ai-usage: ai-assisted
@@ -30,10 +30,10 @@ Sensitivity label API support varies by Office application and platform. Outlook
 
 |Application|Web|Windows|Mac|
 |---|---|---|---|
-|Excel|Preview|Preview|Preview|
+|Excel|Not supported|Preview|Not supported|
 |Outlook|Supported|Supported<br>(new and classic (Version 2304 (Build 16327.20248) or later))|Supported<br>(Version 16.77 (23081600) or later)|
-|PowerPoint|Preview|Preview|Preview|
-|Word|Preview|Preview|Preview|
+|PowerPoint|Not supported|Preview|Not supported|
+|Word|Not supported|Preview|Not supported|
 
 ## Configure sensitivity label support
 

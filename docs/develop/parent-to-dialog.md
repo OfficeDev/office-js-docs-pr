@@ -1,7 +1,7 @@
 ---
 title: Pass data to a dialog box using local storage or query parameters
 description: Use local storage or URL query parameters to pass data from a host page to a dialog box in your Office Add-in when the messageChild API isn't available.
-ms.date: 11/03/2026
+ms.date: 12/08/2026
 ms.topic: how-to
 ms.localizationpriority: medium
 ai-usage: ai-assisted
@@ -49,8 +49,6 @@ Append key-value pairs to the URL you pass to `displayDialogAsync`. This approac
 ```js
 Office.context.ui.displayDialogAsync('https://myAddinDomain/myDialog.html?clientID=15963ac5-314f-4d9b-b5a1-ccb2f1aea248');
 ```
-
-For a sample that uses this technique, see [Insert Excel charts using Microsoft Graph in a PowerPoint add-in](https://github.com/OfficeDev/PowerPoint-Add-in-Microsoft-Graph-ASPNET-InsertChart).
 
 Code in your dialog box can parse the URL and read the parameter value.
 

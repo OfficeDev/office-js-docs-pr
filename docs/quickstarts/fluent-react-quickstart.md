@@ -1,7 +1,7 @@
 ---
 title: Fluent UI React in Office Add-ins
 description: Learn how to create an Office Add-in that uses Fluent UI React.
-ms.date: 03/23/2026
+ms.date: 12/04/2026
 ms.topic: how-to
 ms.service: microsoft-365
 ms.localizationpriority: medium
@@ -100,6 +100,10 @@ The add-in project that you've created with the Yeoman generator contains sample
     ```command&nbsp;line
     npm stop
     ```
+
+## See Fluent UI React in action
+
+Explore the [Import and visualize sales data in Excel](https://github.com/OfficeDev/Office-Add-in-samples/tree/main/Samples/excel-track-sales) sample to see a React task pane built with Fluent UI React v9 controls. The sample uses `TabList` and `Tab` to organize a sales-analysis workflow, form controls to collect input, and `Spinner` and `MessageBar` to display progress and feedback. React preserves selections when users switch tabs and disables controls during workbook operations.
 
 ## Migrate to Fluent UI React v9
 

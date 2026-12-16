@@ -1,7 +1,7 @@
 ---
 title: Enable single sign-on in an Office add-in with nested app authentication
 description: Learn how to enable SSO in an Office add-in with nested app authentication.
-ms.date: 12/15/2025
+ms.date: 12/08/2026
 ms.topic: how-to
 ms.localizationpriority: high
 ---
@@ -472,6 +472,7 @@ If you find a security issue with our libraries or services, report the issue to
 | [Outlook add-in with SSO using nested app authentication](https://github.com/OfficeDev/Office-Add-in-samples/tree/main/Samples/auth/Outlook-Add-in-SSO-NAA) | Shows how to use NAA in an Outlook Add-in to access Microsoft Graph APIs for the signed-in user. |
 |[Implement SSO in events in an Outlook add-in using nested app authentication](https://github.com/OfficeDev/Office-Add-in-samples/tree/main/Samples/auth/Outlook-Event-SSO-NAA) |Shows how to use NAA and SSO in Outlook add-in events.|
 |[Send identity claims to resources using nested app authentication (NAA) and SSO](https://github.com/OfficeDev/Office-Add-in-samples/tree/main/Samples/auth/Outlook-Add-in-SSO-NAA-Identity)|Shows how to send the signed-in user's identity claims (such as name, email, or a unique ID) to a resource such as a database. This sample replaces an obsolete pattern for legacy Exchange Online tokens.|
+| [Insert Excel chart images from OneDrive into PowerPoint](https://github.com/OfficeDev/Office-Add-in-samples/tree/main/Samples/powerpoint-insert-chart) | Uses MSAL.js NAA to access Excel charts in OneDrive for Business through Microsoft Graph and insert a chart image into a PowerPoint slide. |
 
 ## See also
 
