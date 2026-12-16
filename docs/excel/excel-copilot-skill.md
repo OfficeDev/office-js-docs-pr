@@ -1,7 +1,7 @@
 ---
 title: Create a Copilot skill for Excel that uses the Office JavaScript Library (preview)
 description: Learn how to create an Excel Copilot skill that uses Office.js.
-ms.date: 08/13/2026
+ms.date: 12/16/2026
 ms.topic: tutorial
 ms.custom: scenarios:getting-started
 ms.localizationpriority: medium
