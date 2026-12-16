@@ -1,7 +1,7 @@
 ---
 title: Create a Copilot skill for Excel that uses custom functions (preview)
 description: Learn how to create a Copilot skill for Excel that inserts formulas that call custom functions.
-ms.date: 12/01/2026
+ms.date: 12/15/2026
 ms.topic: tutorial
 ms.custom: scenarios:getting-started
 ms.localizationpriority: medium
@@ -1192,7 +1192,7 @@ Add the required package icons, **color.png** and **outline.png**, in the **appP
 1. Create or open a workbook that contains a table named **Settings** with the following data.
 
     > [!TIP]
-    > To get a workbook that is already configured, download the **Text.xlsx** from the sample at **https://github.com/OfficeDev/Office-Add-in-samples/tree/main/Excel-custom-functions/CopilotExtensions/custom-functions-skill**.
+    > To get a workbook that is already configured, download the **Test.xlsx** from the sample at **https://github.com/OfficeDev/Office-Add-in-samples/tree/main/Samples/Excel-custom-functions/CopilotExtensions/custom-functions-skill**.
 
 
     | Setting | Value |
