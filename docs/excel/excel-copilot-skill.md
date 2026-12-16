@@ -21,7 +21,7 @@ In this tutorial, you create a Copilot skill for Excel that uses the APIs of the
 You'll build a Microsoft 365 app package with one skill.
 
 ```text
-my-copilot-plugin-skills/
+copilot-skills/
 |-- manifest.json
 |-- color.png
 |-- outline.png
@@ -60,12 +60,12 @@ The values are strictly increasing, and the size of the increases also strictly 
 
 Before you start, make sure you have the Microsoft 365 Agents Toolkit CLI as described in "Step 7: Test" of [Build plugins for Copilot Cowork](/microsoft-365/copilot/cowork/cowork-plugin-development#step-7-test).
 
-## Task 1: Create the plugin folders
+## Task 1: Create the folders
 
 Create the following folders.
 
 ```text
-my-copilot-plugin-skills/
+copilot-skills/
 | -- skills/
    | -- accelerating-growth-trend-finder/
        | -- resources/
@@ -420,7 +420,7 @@ my-copilot-plugin-skills/
 
 ## Task 6: Create the manifest
 
-1. Create a `manifest.json` file in the root folder `my-copilot-plugin-skills`.
+1. Create a `manifest.json` file in the root folder `copilot-skills`.
 1. Give the file the following content. You add the two icon files in a later step.
 
     ```json
@@ -469,14 +469,14 @@ my-copilot-plugin-skills/
 
 ## Task 7: Add icons
 
-Add the required package icons in the root folder `my-copilot-plugin-skills`. For details about the size requirements of the icons, see ["icons"](/microsoft-365/extensibility/schema/root-icons).
+Add the required package icons in the root folder `copilot-skills`. For details about the size requirements of the icons, see ["icons"](/microsoft-365/extensibility/schema/root-icons).
 
 > [!TIP]
 > To obtain the required files quickly, use Microsoft 365 Agent Toolkit to create any kind of App for Microsoft 365. The project that is created has the required `color.png` and `outline.png` in it, usually in a folder named `assets`. Copy them into the root of the skill project.
 
 ## Task 8: Package the skill
 
-From the `my-copilot-plugin-skills` root, use any ZIP utility to create a ZIP file that contains the manifest, icons, and `skills` folder at the root of the ZIP. The ZIP file should have the following structure.
+From the `copilot-skills` root, use any ZIP utility to create a ZIP file that contains the manifest, icons, and `skills` folder at the root of the ZIP. The ZIP file should have the following structure.
 
 ```text
 |-- manifest.json
