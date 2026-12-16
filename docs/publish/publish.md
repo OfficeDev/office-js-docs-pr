@@ -97,5 +97,5 @@ It's important to note that some versions of Outlook clients and Exchange server
 - [Create effective Microsoft Marketplace listings](/partner-center/marketplace-offers/create-effective-office-store-listings)
 - [Troubleshoot user errors with Office Add-ins](../testing/testing-and-troubleshooting.md)
 - [What is the Microsoft commercial marketplace?](/azure/marketplace/overview)
-- [Microsoft Dev Center app publishing page](https://developer.microsoft.com/microsoft-teams/app-publishing)
+- [Publish your Microsoft Teams app](https://learn.microsoft.com/microsoftteams/platform/concepts/deploy-and-publish/apps-publish-overview)
 
