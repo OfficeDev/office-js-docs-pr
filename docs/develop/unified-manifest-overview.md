@@ -101,8 +101,13 @@ The following sections describe add-in features that are available in preview or
 
 #### Outlook
 
-- **OnMessageReadWithCustomAttachment** event.
-- **OnMessageReadWithCustomHeader** event.
+The following events aren't supported with the unified manifest.
+
+- **OnMessageReadWithCustomAttachment**
+- **OnMessageReadWithCustomHeader**
+
+The following features have limited support with the unified manifest.
+
 - **Multi-item select** is supported in classic Outlook on Windows, but not for new Outlook on Windows or Outlook on the web.
 - **Spam reporting** is supported in classic Outlook on Windows, but not for new Outlook on Windows or Outlook on the web.
 
