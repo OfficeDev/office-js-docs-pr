@@ -1,7 +1,7 @@
 ---
 title: Synchronous custom functions
-description: Use synchronous custom functions to support evaluation and conditional format processes in Excel.
-ms.date: 12/01/2026
+description: Use synchronous custom functions to support formula evaluation processes in Excel.
+ms.date: 12/16/2026
 ms.topic: how-to
 ms.localizationpriority: medium
 ---
@@ -10,10 +10,16 @@ ms.localizationpriority: medium
 
 Some Excel operations require a custom function result before they can continue. Synchronous support lets an eligible custom function opt in to complete during those operations.
 
-A custom function that doesn't support synchronous execution can return an error such as `#CALC!` or `#VALUE!` when Excel requires a synchronous result. Enable synchronous support for functions used in the [evaluation and conditional formatting processes](#excel-processes-supported-by-synchronous-custom-functions) listed in this article.
+A custom function that doesn't support synchronous execution can return an error such as `#CALC!` or `#VALUE!` when Excel requires a synchronous result. Enable synchronous support for functions used in the [evaluation processes](#excel-processes-supported-by-synchronous-custom-functions) listed in this article.
 
 > [!WARNING]
 > Synchronous custom functions don't support write operations with Office JavaScript APIs, such as using `Range.values` to set a cell value. Calling a write operation in a synchronous custom function may cause Excel to freeze.
+
+## Availability and licensing
+
+Synchronous custom functions are available with an active Microsoft 365 subscription and in perpetual versions of Excel released after Office LTSC 2024. Office LTSC 2024 and earlier perpetual versions don't support this feature.
+
+For platform and minimum-version information, see [Custom functions requirement sets](/javascript/api/requirement-sets/excel/custom-functions-requirement-sets).
 
 ## Excel processes supported by synchronous custom functions
 
@@ -26,19 +32,7 @@ The following actions and processes work with synchronous custom functions.
 - In cell edit mode, selecting part of a formula and using F9 to see partial calculation results.
 - The `Application.Calculate` method in VBA.
 
-### Supported conditional format actions
-
-The following list applies to conditional formatting actions triggered by both the Excel UI and Office JavaScript APIs.
-
-- Create a new rule.
-- Edit rules.
-- Delete rules.
-- Reorder rules.
-- Change the “Applies to” range.
-- Toggle “Stop if true” on or off.
-- Clear all rules.
-- Cut and paste cells that contain conditional formatting.
-- Copy and paste cells that contain conditional formatting.
+Custom functions aren't supported inside conditional-formatting rules. Enabling synchronous support doesn't remove this limitation.
 
 > [!NOTE]
 > When a synchronous custom function takes a significant amount of time to complete, Excel might temporarily block the user interface while waiting for the result. To avoid prolonged interruptions, users can cancel the function execution at any time by using the <kbd>Esc</kbd> key or selecting anywhere outside the cell or dialog.

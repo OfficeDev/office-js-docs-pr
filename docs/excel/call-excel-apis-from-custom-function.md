@@ -1,7 +1,7 @@
 ---
 title: Call Excel JavaScript APIs from a custom function
 description: Call Excel JavaScript APIs from a custom function to read workbook data safely by using a shared runtime and Excel.RequestContext.
-ms.date: 12/01/2026
+ms.date: 12/16/2026
 ms.topic: how-to
 ms.localizationpriority: medium
 ai-usage: ai-assisted
@@ -45,7 +45,7 @@ async function getRangeValue(address) {
 
 ## Support synchronous Excel processes
 
-Some Excel processes, such as formula evaluation and conditional formatting, require a custom function result before they can continue. To support these processes, add the `@supportSync` JSDoc tag or set `supportSync` to `true` in the function's JSON metadata. When the function uses `Excel.RequestContext`, call `context.setInvocation(invocation)` with the `CustomFunctions.Invocation` object supplied to the function before calling `context.sync()`.
+Some Excel processes, such as formula evaluation, require a custom function result before they can continue. To support these processes, add the `@supportSync` JSDoc tag or set `supportSync` to `true` in the function's JSON metadata. When the function uses `Excel.RequestContext`, call `context.setInvocation(invocation)` with the `CustomFunctions.Invocation` object supplied to the function before calling `context.sync()`.
 
 Synchronous custom functions can't be streaming or volatile, and write operations may cause Excel to freeze. For the setup instructions and a complete code sample, see [Synchronous custom functions](custom-functions-synchronous.md).
 
