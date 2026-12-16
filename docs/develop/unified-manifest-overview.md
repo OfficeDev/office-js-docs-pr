@@ -2,7 +2,7 @@
 title: Office Add-ins with the unified app manifest for Microsoft 365
 description: Get an overview of the unified app manifest for Microsoft 365 for Office Add-ins and its uses.
 ms.topic: overview
-ms.date: 12/14/2026
+ms.date: 12/15/2026
 ms.localizationpriority: high
 ---
 
@@ -93,7 +93,7 @@ The following tables lists which Office platforms support add-ins that use the u
 
 ### Feature support
 
-The following add-in features aren't yet supported by the unified manifest, but we're working hard to provide that support.
+The following sections describe add-in features that are available in preview or have support limitations with the unified manifest.
 
 #### Excel, PowerPoint, and Word
 

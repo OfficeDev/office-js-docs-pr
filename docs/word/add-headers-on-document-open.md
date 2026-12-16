@@ -1,7 +1,7 @@
 ﻿---
 title: Add headers when a document opens
 description: Learn how to develop a Word add-in that implements event-based activation to add headers when a document is opened.
-ms.date: 12/14/2026
+ms.date: 12/15/2026
 ms.topic: how-to
 ms.localizationpriority: medium
 ---
@@ -15,11 +15,13 @@ The following sections walk you through how to develop a Word add-in that automa
 
 ## Create a new add-in
 
-Create a new add-in by following the [Word add-in quick start](../quickstarts/word-quickstart-yo.md), but note the following changes in the steps described there.
+Use the guidance for your chosen manifest type to create a new add-in project.
 
-- Use the guidance for your chosen manifest type.
-- If Yo Office prompts you to choose a script type, select either **JavaScript** or **TypeScript**. The code in this walkthrough works with both.
-- This feature requires admin deployment as described in [Deploy the add-in for testing](#deploy-the-add-in-for-testing).
+- **Unified manifest for Microsoft 365**: Follow [Create Office Add-in projects with Microsoft 365 Agents Toolkit](../develop/agents-toolkit-overview.md). When prompted to select the Office applications to support, select **Word** only.
+- **Add-in only manifest**: Follow the [Word add-in quick start](../quickstarts/word-quickstart-yo.md). When prompted to choose a script type, select **TypeScript**. You can also use JavaScript with the adjustment noted in [Implement the event handler](#implement-the-event-handler).
+
+> [!NOTE]
+> Event-based activation requires admin deployment as described in [Deploy the add-in for testing](#deploy-the-add-in-for-testing).
 
 ## Configure the manifest
 
@@ -30,7 +32,7 @@ Select the tab for the type of manifest you're using.
 > [!NOTE]
 > The `documentOpened` event is available for preview in Excel, PowerPoint, and Word on Windows, on Mac, and on the web. For supported client versions, see the "Excel, PowerPoint, Word events" section in [Activate add-ins with events](../develop/event-based-activation.md#excel-powerpoint-word-events).
 
-1. In your code editor, open the quick start project you created, then open its **manifest.json** file.
+1. In your code editor, open the project you created, then open **manifest.json** in the **appPackage** folder.
 1. Ensure that the [`"authorization.permissions.resourceSpecific"`](/microsoft-365/extensibility/schema/root-authorization-permissions#resourcespecific) array contains a permission with `"name": "Document.ReadWrite.User"` and `"type": "Delegated"`. This permission allows the handler to read the document and change its headers.
 1. In the object in the `"extensions"` array, ensure that `"requirements.scopes"` contains `"document"`, which identifies Word.
 1. In the [`"extensions.runtimes"`](/microsoft-365/extensibility/schema/element-extensions#runtimes) array, replace the `"CommandsRuntime"` object with the following code. Word on the web and on Mac use the HTML page in `"code.page"` while Word on Windows uses the JavaScript-only runtime and loads the file in `"code.script"`. The `"short"` lifetime lets the runtime shut down when the event handler completes. For more information, see [Runtimes in Office Add-ins](../testing/runtimes.md).
@@ -53,6 +55,7 @@ Select the tab for the type of manifest you're using.
     }
     ```
 
+1. In the `"extensions.ribbons.tabs.groups.controls"` array, remove the entire control object whose `"id"` is `"ActionButton"`. Its `"actionId"` is `"action"`, which no longer exists after replacing `"CommandsRuntime"`. Keep the `"msgReadOpenPaneButton"` control, which opens the task pane. Remove the comma after that remaining control so the JSON stays valid.
 1. Add the following [`"autoRunEvents"`](/microsoft-365/extensibility/schema/extension-auto-run-events-array) array after `"ribbons"`. The `"actionId"` must match the `"id"` of the runtime action.
 
     ```json
@@ -171,12 +174,12 @@ Use the following sample manifest code to update your project.
 
 ## Implement the event handler
 
-To enable your add-in to act when the `OnDocumentOpened` event occurs, you must implement a JavaScript event handler. In this section, you'll create the `changeHeader` function, which adds a "Public" header to new documents or a "Highly Confidential" header to existing documents that already have content.
+To enable your add-in to act when the `OnDocumentOpened` event occurs, you must implement an event handler. In this section, you'll create the `changeHeader` function in TypeScript, which adds a "Public" header to new documents or a "Highly Confidential" header to existing documents that already have content.
 
-1. In the **./src/commands** folder, open **commands.js** (or **commands.ts** if your project uses TypeScript).
+1. In the **./src/commands** folder, open **commands.ts** (or **commands.js** if your project uses JavaScript).
 1. Replace the entire contents of the file with the following code.
 
-    ```javascript
+    ```typescript
       /*
       * Copyright (c) Microsoft Corporation. All rights reserved. Licensed under the MIT license.
       * See LICENSE in the project root for license information.
@@ -187,7 +190,7 @@ To enable your add-in to act when the `OnDocumentOpened` event occurs, you must 
         // If needed, Office.js is ready to be called.
       });
 
-      async function changeHeader(event) {
+      async function changeHeader(event: { completed(): void }) {
         await Word.run(async (context) => {
           const body = context.document.body;
           body.load("text");
@@ -227,10 +230,10 @@ To enable your add-in to act when the `OnDocumentOpened` event occurs, you must 
     ```
 
     > [!NOTE]
-    > If your project uses TypeScript, replace the `changeHeader` function declaration line with the following line. Keep the function body and registration call unchanged.
+    > If your project uses JavaScript, replace the `changeHeader` function declaration line with the following line. Keep the function body and registration call unchanged.
     >
-    > ```typescript
-    > async function changeHeader(event: { completed(): void }) {
+    > ```javascript
+    > async function changeHeader(event) {
     > ```
 
 1. Save your changes.
