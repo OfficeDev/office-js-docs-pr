@@ -1,7 +1,7 @@
 ---
 title: Create a Copilot skill for Excel that uses custom functions (preview)
 description: Learn how to create a Copilot skill for Excel that inserts formulas that call custom functions.
-ms.date: 12/15/2026
+ms.date: 12/17/2026
 ms.topic: tutorial
 ms.custom: scenarios:getting-started
 ms.localizationpriority: medium
@@ -49,7 +49,6 @@ international-purchase-planner/
 |           |-- scripts/
 |-- src/
     |-- functions/
-    |-- taskpane/
 ```
 
 ## Task 2: Create SKILL.md
@@ -369,40 +368,7 @@ international-purchase-planner/
     </html>
     ```
 
-## Task 6: Add the task pane activation surface
-
-A task pane runtime is required because custom functions in a JavaScript-only runtime aren't registered unless the add-in also has a browser-based runtime. The task pane in this tutorial is only an activation surface. It doesn't implement purchase-planning features or add a ribbon button.
-
-1. In the **src/taskpane** folder, create a file named **taskpane.ts**, and give it the following content.
-
-    ```typescript
-    /* global Office */
-
-    Office.onReady();
-    ```
-
-1. In the same folder, create a file named **taskpane.html**, and give it the following content.
-
-    ```html
-    <!DOCTYPE html>
-    <html>
-    <head>
-      <meta charset="UTF-8" />
-      <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
-      <meta name="viewport" content="width=device-width, initial-scale=1" />
-      <title>Purchase Planner</title>
-      <script src=" https://officeapis.public.onecdn.static.microsoft/1/office.js"></script>
-    </head>
-    <body>
-      <main>
-        <h1>Purchase Planner</h1>
-        <p>The Purchase Planner custom functions are available in this workbook.</p>
-      </main>
-    </body>
-    </html>
-    ```
-
-## Task 7: Add the script that calls Office.js
+## Task 6: Add the script that calls Office.js
 
 1. In the **appPackage/skills/international-purchase-planner/scripts** folder, create a JavaScript file named **prepare-purchase-comparison.js**.
 1. Add the following constants and main code. Note the following about this code.
@@ -797,7 +763,7 @@ A task pane runtime is required because custom functions in a JavaScript-only ru
     });
     ```
 
-## Task 8: Configure the build
+## Task 7: Configure the build
 
 1. From the **international-purchase-planner** root folder, run the following command to create a **package.json** file.
 
@@ -918,10 +884,6 @@ A task pane runtime is required because custom functions in a JavaScript-only ru
         devtool: "source-map",
         entry: {
           functions: "./src/functions/functions.ts",
-          taskpane: [
-            "./src/taskpane/taskpane.ts",
-            "./src/taskpane/taskpane.html",
-          ],
         },
         output: {
           clean: true,
@@ -957,11 +919,6 @@ A task pane runtime is required because custom functions in a JavaScript-only ru
             filename: "functions.html",
             template: "./src/functions/functions.html",
             chunks: ["functions"],
-          }),
-          new HtmlWebpackPlugin({
-            filename: "taskpane.html",
-            template: "./src/taskpane/taskpane.html",
-            chunks: ["taskpane"],
           }),
           new CopyWebpackPlugin({
             patterns: [
@@ -1007,7 +964,7 @@ A task pane runtime is required because custom functions in a JavaScript-only ru
     };
     ```
 
-## Task 9: Create the manifest
+## Task 8: Create the manifest
 
 1. Create a **manifest.json** file in the **appPackage** folder.
 1. Give the file the following content. You add the two icon files in a later step. Note that the `"validDomains"` array includes `"api.frankfurter.dev"` which is the source that the custom functions use for currency exchange rates.
@@ -1060,7 +1017,7 @@ A task pane runtime is required because custom functions in a JavaScript-only ru
 
 1. Replace the string `1.30` in the `"$schema"` and `"manifestVersion"` properties at the top with the number of the latest version of the Microsoft 365 unified manifest schema.
 1. Replace the placeholder `"id"` value with a randomly generated GUID.
-1. Add the following `"extensions"` array to the root object. The first runtime provides the browser-based activation surface. The second runtime registers the custom functions, their namespace, and the URLs of their script and generated metadata.
+1. Add the following `"extensions"` array to the root object. The runtime registers the custom functions, their namespace, and the URLs of their script and generated metadata.
 
     ```json
     "extensions": [
@@ -1077,22 +1034,6 @@ A task pane runtime is required because custom functions in a JavaScript-only ru
           ]
         },
         "runtimes": [
-          {
-            "id": "TaskPaneRuntime",
-            "type": "general",
-            "code": {
-              "page": "https://localhost:3000/taskpane.html"
-            },
-            "lifetime": "short",
-            "actions": [
-              {
-                "id": "TaskPaneRuntimeShow",
-                "type": "openPage",
-                "pinnable": false,
-                "view": "dashboard"
-              }
-            ]
-          },
           {
             "id": "FunctionsRuntime",
             "type": "general",
@@ -1125,14 +1066,14 @@ A task pane runtime is required because custom functions in a JavaScript-only ru
     ]
     ```
 
-## Task 10: Add icons
+## Task 9: Add icons
 
 Add the required package icons, **color.png** and **outline.png**, in the **appPackage/assets** folder. For details about the size requirements of the icons, see ["icons"](/microsoft-365/extensibility/schema/root-icons).
 
 > [!TIP]
 > To obtain the required files quickly, use Microsoft 365 Agents Toolkit to create any kind of App for Microsoft 365. The project that is created has the required **color.png** and **outline.png** files, usually in a folder named **assets**.
 
-## Task 11: Build and package the skill
+## Task 10: Build and package the skill
 
 1. From the **international-purchase-planner** root, build the project.
 
@@ -1181,7 +1122,7 @@ Add the required package icons, **color.png** and **outline.png**, in the **appP
 
     The custom-function JavaScript, metadata, and HTML files aren't included in the package. The add-in's server hosts them.
 
-## Task 12: Test in Excel
+## Task 11: Test in Excel
 
 1. Install the package by following the testing guidance in "Step 7: Test" of [Build plugins for Copilot Cowork](/microsoft-365/copilot/cowork/cowork-plugin-development#step-7-test). For example, run the following command.
 
@@ -1215,7 +1156,7 @@ Add the required package icons, **color.png** and **outline.png**, in the **appP
 1. Verify that the custom functions are installed by entering `=PUR` in the formula bar. You should see **PURCHASEPLANNER.BUDGETSTATUS** and **PURCHASEPLANNER.FXRATE** in the autocomplete dropdown.
 
     > [!NOTE]
-    > If the custom functions don't appear, select **Home** > **Add-ins**, and then select **Purchase Planner** to activate the add-in. If it doesn't appear, close and reopen Excel, wait two minutes, and try again.
+    > If the custom functions don't appear, select **Home** > **Add-ins**, and then select **Purchase Planner** to activate the add-in. If it doesn't appear, confirm that the dev server is running, confirm you are signed in with the same ID as you used to install the package, close and reopen Excel, wait two minutes, and try again. 
 
 1. Open Copilot in Excel.
 1. Verify that your skill is installed with the following steps.
@@ -1251,7 +1192,7 @@ Add the required package icons, **color.png** and **outline.png**, in the **appP
 1. Invoke the skill again. Verify that the skill doesn't modify the invalid table. If no other table qualifies, Copilot should report the exact error from the script.
 1. Restore the quote table, and then in the **Settings** table, enter an invalid currency code or a nonnumber as the warning threshold.
 1. Invoke the skill again. Verify that it stops without modifying the quote table and reports the settings error.
-1. If an add-in is not fully uninstalled it can leave artifacts on your computer that can cause problems if you work with the add-in again in the future, or work with an add-in that has identical labels or names, such as "Open Task Pane" or "Contoso". So, after each test session, uninstall the skill with the following steps.
+1. If an add-in is not fully uninstalled it can leave artifacts on your computer that can cause problems if you work with the add-in again in the future, or work with an add-in that has identical labels or names, such as "Contoso". So, after each test session, uninstall the skill with the following steps.
 
     1. Close Excel.
     1. Open Teams and sign in with the same account that you used to install the skill.
@@ -1266,7 +1207,7 @@ Add the required package icons, **color.png** and **outline.png**, in the **appP
 | Problem | Likely cause | Fix |
 | --- | --- | --- |
 | The skill doesn't appear in Copilot. | The package isn't installed for the account signed in to Excel, or Excel hasn't refreshed the package. | Confirm that Excel and the Agents Toolkit CLI use the same account, completely uninstall any older package, reinstall, and reopen Excel. |
-| The custom functions don't appear in formula autocomplete. | The add-in isn't activated or the localhost server isn't running. | Confirm that the server is running, then select **Home** > **Add-ins** > **Purchase Planner**. |
+| The custom functions don't appear in formula autocomplete. | The add-in isn't activated or the localhost server isn't running. | Confirm that the server is running, then select **Home** > **Add-ins** > **Purchase Planner**. If the custom functions still don't appear, cofirm that the package is installed for the account that is signed into Excel, that https://localhost:3000/public/functions.json is accessible, then close and reopen Excel. Wait a few minutes for registration to take effect.  |
 | A function returns `#NAME?` and doesn't resolve to a formula or value even after several minutes. | Excel hasn't registered the custom-function metadata. | Confirm that the server provides `https://localhost:3000/public/functions.json`, and then close and reopen Excel. |
 | A function remains at `#BUSY!` and doesn't resolve to a formula or value even after several minutes. | The function bundle or exchange-rate service can't be reached. | Confirm that the server provides `https://localhost:3000/public/functions.js` and that `api.frankfurter.dev` is reachable. |
 | A formula is displayed as text. | The table column uses the **Text** number format. | Change the column format to **General** or **Number**, and then invoke the skill again. |
