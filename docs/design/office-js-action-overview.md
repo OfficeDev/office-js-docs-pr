@@ -132,7 +132,7 @@ The JavaScript functions that are invoked by Copilot are defined in a JavaScript
 
 The following is an example. Note the following about this code.
 
-- Unlike a function command, a function associated with an Office.js action can takes parameters, in the form of a single JSON `message` object. The object can be parsed and its members passed to helper functions. In this example, the `message` object is something like `{ "rangeAddress": "A1:A12" }`.
+- Unlike a function command, a function associated with an Office.js action can take parameters, in the form of a single JSON `message` object. The object can be parsed and its members passed to helper functions. In this example, the `message` object is something like `{ "rangeAddress": "A1:A12" }`.
 - The first parameter of the `associate` method must match both the `"extensions.runtimes.actions.id"` property in the manifest and the `"id"` property in the action file.
 
 ```javascript
