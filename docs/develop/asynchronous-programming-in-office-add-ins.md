@@ -1,7 +1,7 @@
 ---
 title: Asynchronous programming in Office Add-ins
 description: Learn how the Office JavaScript library uses asynchronous programming in Office Add-ins.
-ms.date: 03/20/2026
+ms.date: 12/03/2026
 ms.localizationpriority: medium
 ---
 
@@ -271,23 +271,22 @@ The basic pattern is to create an asynchronous method that immediately returns a
 
 ```javascript
 function getDocumentFilePath() {
-    return new OfficeExtension.Promise(function (resolve, reject) {
-        try {
-            Office.context.document.getFilePropertiesAsync(function (asyncResult) {
+    return new Promise(function (resolve, reject) {
+        Office.context.document.getFilePropertiesAsync(function (asyncResult) {
+            if (asyncResult.status === Office.AsyncResultStatus.Succeeded) {
                 resolve(asyncResult.value.url);
-            });
-        }
-        catch (error) {
-            reject(WordMarkdownConversion.errorHandler(error));
-        }
-    })
+            } else {
+                reject(asyncResult.error);
+            }
+        });
+    });
 }
 ```
 
 When this function needs to be awaited, it can be either called with the `await` keyword or passed to a `then` function.
 
 > [!NOTE]
-> This technique is especially useful when you need to call a Common API inside a call of the `run` function in an application-specific object model. For an example of the `getDocumentFilePath` function being used in this way, see the file [Home.js in the sample Word-Add-in-JavaScript-MDConversion](https://github.com/OfficeDev/Word-Add-in-MarkdownConversion/blob/master/Word-Add-in-JavaScript-MDConversionWeb/Home.js).
+> This technique is especially useful when you need to call a Common API inside a call of the `run` function in an application-specific object model.
 
 ## See also
 

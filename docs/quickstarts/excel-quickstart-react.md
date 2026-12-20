@@ -1,7 +1,7 @@
 ---
 title: Use React to build an Excel task pane add-in
 description: Learn how to build a simple Excel task pane add-in by using the Office JS API and React.
-ms.date: 12/11/2025
+ms.date: 12/04/2026
 ms.service: excel
 ms.localizationpriority: high
 ---
@@ -60,7 +60,9 @@ The add-in project that you've created with the Yeoman generator contains sample
 
 ## Next steps
 
-Congratulations, you've successfully created an Excel task pane add-in using React! Next, learn more about the capabilities of an Excel add-in and build a more complex add-in by following along with the Excel add-in tutorial.
+Congratulations, you've successfully created an Excel task pane add-in using React! To see React used in a sales-analysis workflow, explore the [Import and visualize sales data in Excel](https://github.com/OfficeDev/Office-Add-in-samples/tree/main/Samples/excel-track-sales) sample. It uses Fluent UI React v9 controls in a tabbed task pane to import demo sales data and customize native Excel tables and charts.
+
+Next, learn more about the capabilities of an Excel add-in and build a more complex add-in by following along with the Excel add-in tutorial.
 
 > [!div class="nextstepaction"]
 > [Excel add-in tutorial](../tutorials/excel-tutorial.md)

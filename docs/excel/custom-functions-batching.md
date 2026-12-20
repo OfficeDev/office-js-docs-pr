@@ -1,5 +1,5 @@
 ---
-ms.date: 10/22/2025
+ms.date: 12/15/2026
 description: Batch custom functions together to reduce network calls to a remote service.
 title: Batch custom function calls for a remote service
 ms.topic: best-practice
@@ -27,7 +27,7 @@ In the following sections, you'll learn how to construct the code one example at
 > [!TIP]
 > To view the completed sample, create a new custom functions project with the Yeoman generator for Office Add-ins. Copy and paste the code examples into your project then, run the code and try it out.
 >
-> Alternatively, download or view the complete sample project at [Custom function batching pattern](https://github.com/OfficeDev/Office-Add-in-samples/tree/main/Excel-custom-functions/Batching). If you want to view the entire code before continuing, take a look at the [script file](https://github.com/OfficeDev/Office-Add-in-samples/blob/main/Excel-custom-functions/Batching/src/functions/functions.js).
+> Alternatively, download or view the complete sample project at [Custom function batching pattern](https://github.com/OfficeDev/Office-Add-in-samples/tree/main/Samples/Excel-custom-functions/Batching). If you want to view the entire code before continuing, take a look at the [script file](https://github.com/OfficeDev/Office-Add-in-samples/blob/main/Samples/Excel-custom-functions/Batching/src/functions/functions.js).
 
 ## Batch each call to your custom function
 

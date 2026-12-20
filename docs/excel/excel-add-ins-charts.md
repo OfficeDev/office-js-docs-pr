@@ -1,7 +1,7 @@
 ---
 title: Create and customize Excel charts with JavaScript
 description: Learn how to create Excel charts, add series, format titles and axes, add trendlines and data tables, and export chart images with the JavaScript API.
-ms.date: 06/03/2026
+ms.date: 12/04/2026
 ms.topic: how-to
 ms.localizationpriority: medium
 ai-usage: ai-assisted
@@ -237,6 +237,7 @@ These parameters control image size while keeping the chart proportionally scale
 
 ## Related articles
 
+- [Import and visualize sales data in Excel sample](https://github.com/OfficeDev/Office-Add-in-samples/tree/main/Samples/excel-track-sales): Use a React task pane with Fluent UI React v9 controls to create and customize native Excel line, clustered column, and area charts.
 - [Core Excel object model concepts for Office Add-ins](excel-add-ins-core-concepts.md)
 - [Get Excel worksheet ranges with the JavaScript API](excel-add-ins-ranges-get.md)
 - [Create, read, and manage tables with the Excel JavaScript API](excel-add-ins-tables.md)

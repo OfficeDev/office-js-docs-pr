@@ -1,7 +1,7 @@
 ---
 title: Navigation patterns for Office Add-ins
 description: Learn best practices for using command bars, tab bars, and back buttons to design the navigation of an Office Add-in.
-ms.date: 11/03/2026
+ms.date: 12/04/2026
 ms.topic: best-practice
 ms.localizationpriority: medium
 ---
@@ -135,6 +135,9 @@ Because task panes have a narrow width, design tab bars with the following consi
 - **Responsive behavior** - On very narrow views (mobile web), consider switching to a command bar.
 
 For accessibility, ensure the active tab is visually distinct and use `aria-current="page"` on the active tab.
+
+> [!NOTE]
+> For a working React example, see the [Import and visualize sales data in Excel](https://github.com/OfficeDev/Office-Add-in-samples/tree/main/Samples/excel-track-sales) sample. It uses Fluent UI React v9 `TabList` and `Tab` components to navigate between Sales, Table, and Chart panels, with short tab labels and keyboard navigation. React preserves form selections when users switch tabs within the open task pane; it doesn't persist them across sessions.
 
 ### Back button
 
