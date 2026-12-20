@@ -71,7 +71,7 @@ There is a `"validDomains"` array in the manifest file that is used to tell Offi
 
 To override this behavior in desktop platforms, add each domain you want to open in the add-in window to the list of domains specified in the `"validDomains"` array. If the add-in tries to go to a URL in a domain that is in the list, then it opens in the task pane in both Office on the web and desktop. If it tries to go to a URL that isn't in the list, then in Office on desktop, that URL opens in a new browser window (outside the add-in task pane).
 
-## Client and platform support
+## Support limiations for client, platform, feature, and type of account
 
 Add-ins that use the unified manifest can't be installed on all platforms. We're working hard to bring support to all platforms. In the meantime, to take advantage of the possibilities unlocked by the unified manifest, but still provide an add-in to users on unsupported platforms, you must create and deploy two versions of the add-in; one that uses the unified manifest and one that uses the add-in only manifest. For guidance about managing the two versions, see [Manage both a unified manifest and an add-in only manifest version of your Office Add-in](../concepts/duplicate-legacy-metaos-add-ins.md).
 
@@ -90,6 +90,9 @@ The following tables lists which Office platforms support add-ins that use the u
 | Office on Windows (perpetual versions) | No |
 | Outlook on Mac | No |
 | Office on mobile | No |
+
+> [!IMPORTANT]
+> Regardless of the platform, add-ins that use the unified manifest are available only to users who are signed into the Office application with a work or school account, distinct from a personal Microsoft account. 
 
 ### Feature support
 
