@@ -12,6 +12,8 @@ ai-usage: ai-assisted
 
 In this tutorial, you create a Copilot skill for Excel that uses Office.js to compare quotes in different currencies. The skill finds a table of vendor quotes, converts each quote to the workbook's reporting currency, and classifies each quote against its budget. The calculations use custom functions that get the latest exchange rate and determine the budget status.
 
+[!INCLUDE [skills distinction tip](../includes/skills-distinction-tip.md)]
+
 > [!NOTE]
 > - This tutorial assumes that you're familiar with [Overview of Copilot skills for Excel (preview)](excel-skills.md), [Create custom functions in Excel](custom-functions-overview.md), and [Build plugins for Copilot Cowork](/microsoft-365/copilot/cowork/cowork-plugin-development). Although the latter article is in the context of Cowork, the general packaging, manifest, icon, installation, and publishing guidance in that article also applies to Excel skills. This tutorial focuses on the Excel-specific pieces and uses the same plugin package model described in that article.
 > - Custom skills for Excel are in preview and require version 2608 (Build 20305.20002) or later on Windows, or version 16.112.26070718 or later on Mac. They're available in only the **Beta** and **Current Channel (Preview)** channels, through the [Microsoft 365 Insider Program](https://techcommunity.microsoft.com/kb/microsoft-365-insider-kb/microsoft-365-insider-handbook/4401152). Don't use them in a production Copilot extension.
