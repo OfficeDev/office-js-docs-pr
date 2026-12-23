@@ -2,7 +2,7 @@
 title: Office Add-ins with the unified app manifest for Microsoft 365
 description: Get an overview of the unified app manifest for Microsoft 365 for Office Add-ins and its uses.
 ms.topic: overview
-ms.date: 12/15/2026
+ms.date: 12/20/2026
 ms.localizationpriority: high
 ---
 
@@ -90,6 +90,9 @@ The following tables lists which Office platforms support add-ins that use the u
 | Office on Windows (perpetual versions) | No |
 | Outlook on Mac | No |
 | Office on mobile | No |
+
+> [!IMPORTANT]
+> Regardless of the platform, add-ins that use the unified manifest are available only to users who are signed into the Office application with a work or school account, distinct from a personal Microsoft account. 
 
 ### Feature support
 
